@@ -1,6 +1,6 @@
 # 独立分类输入的无穷阶熵等号分类
 
-本包更新此前补充材料中关于无穷阶的证明范围。旧版只覆盖全局弱比较。本版同时证明了局部取整不等式、等号的充要条件和全部全局最大者的刻画。可直接读 SidonEntropy.lean 末尾 Direct 命名空间中的四条定理。
+本目录证明了局部取整不等式、等号的充要条件和全部全局最大者的刻画。可直接读 SidonEntropy.lean 末尾 Direct 命名空间中的四条定理。
 
 ## 结论
 
@@ -28,10 +28,10 @@ $$
 
 ## 核查
 
-解压全部文件后，在该目录用 PowerShell 7 执行下列命令。请提供 Lean 4.36 离线 WASM 检查器、Mathlib 和 Node.js，通过 -Checker 传入 check.mjs 路径。仓库不含运行时。
+在本目录用 PowerShell 执行下列命令。请提供 Lean 离线 WASM 检查器、Mathlib 和 Node.js，通过 -Checker 传入 check.mjs 路径。仓库不含运行时。
 
     ./verify.ps1 -Checker /path/to/check.mjs
 
-脚本先核对五个文件的 SHA-256，再以 --strict 和 -D warningAsError=true 检查单文件源码。它核对四个新增定理和四个先前结果的公理列表，并逐行比较全部 47 条报告。SidonEntropy.log 记录的是选定声明的 #print axioms 输出，47 不是全文件定理数量。依赖项只有 propext、Classical.choice、Quot.sound。
+脚本先核对五个文件的 SHA-256，再以 --strict 和 -D warningAsError=true 检查单文件源码。它核对八个主要定理的公理列表，并逐行比较全部 47 条报告。SidonEntropy.log 记录的是选定声明的 #print axioms 输出，47 不是全文件定理数量。依赖项只有 propext、Classical.choice、Quot.sound。
 
-Proof.md 是英文数学导读。Lean 证明采用直接的算子方法。结论针对独立抽样的计数向量，也适用于能从和唯一还原重数的情形。将具体加法集合编码为该模型的步骤、论文其余部分、引文、首证判断及同行评议均不在本包机器核验范围内。
+Proof.md 是英文数学导读。Lean 证明采用直接的算子方法。结论针对独立抽样的计数向量，也适用于能从和唯一还原重数的情形。将具体加法集合编码为该模型的步骤、论文其余部分、引文、首证判断及同行评议均不在机器核验范围内。

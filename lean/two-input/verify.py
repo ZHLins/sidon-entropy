@@ -1,4 +1,4 @@
-"""Replay each independent Lean source. Requires Python 3.10+, Node, and check.mjs."""
+"""Replay each independent Lean source. Requires Python, Node, and check.mjs."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -72,7 +72,7 @@ def certificates(source):
 def files():
     rows = (HERE/"SHA256.txt").read_text(encoding="utf-8-sig").splitlines()
     want = {name+ext for name in EXPECTED for ext in (".lean", ".log")}
-    want.update({"verify.py", "README_zh.md", "Proof_notes.md", "Runtime.txt"})
+    want.update({"verify.py", "README_zh.md", "Proof_notes.md"})
     for row in rows:
         h, file = row.split("  ", 1)
         require(file in want, f"Unexpected or duplicate manifest entry: {file}")
@@ -91,7 +91,7 @@ def files():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    default = Path.home()/"Documents"/"Codex"/"wasm-lean-mathlib"/"check.mjs"
+    default = None
     parser.add_argument("--checker", type=Path, default=default)
     parser.add_argument("--node", default="node")
     group = parser.add_mutually_exclusive_group()
@@ -102,6 +102,8 @@ def main():
     if args.files_only:
         print("Offline audit only. No Lean process launched.")
         return
+    if args.checker is None:
+        parser.error("Supply --checker PATH for a fresh Lean replay.")
     chk = args.checker.resolve()
     require(chk.is_file(), f"Missing {chk}. Set --checker PATH.")
     for name in ([args.only] if args.only else EXPECTED):

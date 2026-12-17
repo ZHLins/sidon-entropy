@@ -1,5 +1,5 @@
-"""Independent checks of Maximum Renyi Entropy of Sums on Sidon Sets.
-Python 3.10+ standard library. Deterministic, CPU only. Run python verify.py.
+"""Numerical checks for Renyi Entropy of Unordered Samples and Sums on Sidon Sets.
+Python standard library. Deterministic, CPU only. Run python verify_core.py.
 No part of a proof depends on these finite tests.
 """
 from collections import Counter

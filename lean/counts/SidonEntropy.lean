@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Independent categorical inputs and count entropy
 
-Standalone Lean 4.36 + Mathlib. No other local module is imported.
+Standalone Lean + Mathlib. No other local module is imported.
 The order of rows is their order in a list. Rows are allowed to have
 zeros. The observation retains only the multiplicity of each symbol.
 

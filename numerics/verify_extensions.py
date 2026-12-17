@@ -1,4 +1,4 @@
-"""Additional independent checks for the manuscript. Python 3.10+, mpmath.
+"""Additional independent checks for the manuscript. Python and mpmath.
 Run python verify_extensions.py. No training or external data are used.
 """
 from math import factorial as fac, prod, comb, log2, fsum

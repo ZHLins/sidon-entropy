@@ -19,9 +19,9 @@ The manuscript shows that at each fixed positive Rényi order, including infinit
 
 ## Checking the results
 
-The [two-input notes](lean/two-input/Proof_notes.md) and the [count-vector proof](lean/counts/Proof.md) describe the formalizations. The files use Lean 4.36 and Mathlib. Each source is checked separately. Saved dependency reports are included. The proofs cover selected statements, with alternative arguments in places. The manuscript describes the scope and limitations on pages 23–24.
+The [two-input notes](lean/two-input/Proof_notes.md) and the [count-vector proof](lean/counts/Proof.md) describe the formalizations. The files use Lean and Mathlib. Each source is checked separately. Saved dependency reports are included. The proofs cover selected statements, with alternative arguments in places. The manuscript describes the scope and limitations on pages 23–24.
 
-Run the following from the repository root with Python 3.12. Install NumPy, SciPy and mpmath for the numerical experiments. The rounding test and the two-input file audit only require the standard library.
+Run the following from the repository root with Python. Install NumPy, SciPy and mpmath for the numerical experiments. The rounding test and the two-input file audit only require the standard library.
 
 ```sh
 python lean/two-input/verify.py --files-only
@@ -31,7 +31,7 @@ python numerics/verify_rounding.py
 python numerics/verify_finite.py
 ```
 
-For a fresh Lean replay, the supplied wrappers use Node.js and an external Lean 4.36 WASM checker with Mathlib. The checker and toolchain are not bundled. See [runtime details](lean/two-input/Runtime.txt). With that checker available, run the following in PowerShell 7, replacing the example path.
+For a fresh Lean replay, the supplied wrappers use Node.js and an external Lean WASM checker with Mathlib. The checker and toolchain are not bundled. With that checker available, run the following in PowerShell, replacing the example path.
 
 ```powershell
 python lean/two-input/verify.py --checker /path/to/check.mjs

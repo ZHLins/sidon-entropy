@@ -6,3 +6,5 @@ __pycache__/
 paper/*.log
 *.olean
 .lake/
+lean/two-input/Runtime.txt
+lean/two-input/Replay.txt
