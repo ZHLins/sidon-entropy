@@ -19,7 +19,7 @@ The manuscript shows that at each fixed positive Rényi order, including infinit
 
 ## Checking the results
 
-The [two-input notes](lean/two-input/Proof_notes.md) and the [count-vector proof](lean/counts/Proof.md) describe the formalizations. The files use Lean and Mathlib. Each source is checked separately. Saved dependency reports are included. The proofs cover selected statements, with alternative arguments in places. The manuscript describes the scope and limitations on pages 23–24.
+The [two-input notes](lean/two-input/Proof_notes.md) and the [count-vector proof](lean/counts/Proof.md) describe the formalizations. The files use Lean and Mathlib. Each source is checked separately. Saved dependency reports are included. The proofs cover selected statements, with alternative arguments in places. See “Scope of the formal verification” in the manuscript for the results covered.
 
 Run the following from the repository root with Python. Install NumPy, SciPy and mpmath for the numerical experiments. The rounding test and the two-input file audit only require the standard library.
 
@@ -38,7 +38,7 @@ python lean/two-input/verify.py --checker /path/to/check.mjs
 ./lean/counts/verify.ps1 -Checker /path/to/check.mjs
 ```
 
-Compile the manuscript from within `paper/` with an installation containing IEEEtran, the AMS packages and hyperref. Run LaTeX twice to resolve references.
+Compile `Sidon.tex` from within `paper/` with a full TeX distribution. Run `pdflatex Sidon.tex` twice to resolve references. The bibliography is included in the source.
 
 ## Disclosure
 

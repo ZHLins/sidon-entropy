@@ -1,16 +1,22 @@
-% Compile twice with a TeX installation containing IEEEtran.
-\RequirePackage[T1]{fontenc}
-\documentclass[12pt,journal,onecolumn,draftclsnofoot]{IEEEtran}
-\usepackage{amsmath,amssymb}
-\usepackage{hyperref}
-\hypersetup{hidelinks,pdftitle={Renyi Entropy of Unordered Samples and Sums on Sidon Sets},pdfauthor={Helin Zhao}}
-\interdisplaylinepenalty=2500
-\DeclareMathSizes{12}{10.95}{8}{8}
-\DeclareMathSizes{10.95}{10.95}{8}{8}
-\DeclareMathSizes{10}{10}{8}{8}
-\DeclareMathSizes{9}{10}{8}{8}
-\DeclareMathSizes{8}{8}{8}{8}
-\emergencystretch=2em
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+\hypersetup{
+  pdftitle={Rényi Entropy of Unordered Samples and Sums on Sidon Sets},
+  pdfauthor={Helin Zhao}
+}
+
+% Keep the manuscript's independent numbering for each statement type.
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
@@ -19,34 +25,73 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Un}{\mathrm{u}}
-\newcommand{\D}{\mathrm{D}}
 \newcommand{\Law}{\mathcal L}
 \newcommand{\Mult}{\mathrm{Mult}}
 \newcommand{\Bin}{\mathrm{Bin}}
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
-\providecommand{\PaperAuthors}{Helin Zhao\\[0.3em]{\normalsize Beijing Starixs Technology Co., Ltd., Beijing, China}\\[-0.15em]{\normalsize\href{mailto:zhaohelin@starixs.com}{zhaohelin@starixs.com}\quad\(\cdot\)\quad\href{https://orcid.org/0009-0009-9979-1722}{ORCID iD~0009-0009-9979-1722}}}
-\InputIfFileExists{authors.tex}{}{}
+
 \begin{document}
-\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
-\title{R\'enyi Entropy of Unordered Samples\\and Sums on Sidon Sets}
-\author{\PaperAuthors}
-\maketitle
+
+\begin{titlepage}
+\begin{center}
+\vspace*{0.35cm}
+{\Large\bfseries R\'enyi Entropy of Unordered Samples\\[5pt]
+and Sums on Sidon Sets\par}
+
+\vspace{0.55cm}
+{\renewcommand{\thefootnote}{*}%
+\large Helin Zhao\footnote{Beijing Starixs Technology Co., Ltd.%
+\quad\mbox{\href{https://orcid.org/0009-0009-9979-1722}%
+{ORCID iD 0009-0009-9979-1722}.}\newline
+Email: \href{mailto:zhaohelin@starixs.com}{zhaohelin@starixs.com}.}\par}
+\end{center}
+
+\vspace{0.35cm}
 \begin{abstract}
-Independent senders each choose a symbol from a finite alphabet. The receiver observes how often each symbol occurs. Can different input laws yield more entropy than a common law? We prove that at every positive R\'enyi order, including infinity, all maximizing tuples use identical laws. Through order one the best common law is uniform, and a quantitative comparison holds even when the average input law is prescribed. Above one, keeping this average can fail. At infinity, rounding the expected counts gives an explicit common law that strictly improves every heterogeneous tuple. A finite minimization then gives the optimal value and all optimizers. With four draws on five symbols, uniform inputs are strictly locally optimal at infinity but globally suboptimal. For two draws the count vector is equivalent to the sum on a Sidon set. We classify the maximizers at all orders. With at least three symbols the uniform law is uniquely optimal at every positive order. On two symbols, two biased maximizers emerge above a critical order of approximately 3.65986. We also obtain a sharp Shannon stability bound for two draws and the sum capacity of the noiseless vector adder with joint decoding for any number of senders.
+Independent senders each choose a symbol from a finite alphabet. The
+receiver observes how often each symbol occurs. Can different input laws
+yield more entropy than a common law? We prove that at every positive
+R\'enyi order, including infinity, all maximizing tuples use identical laws.
+Through order one the best common law is uniform, and a quantitative
+comparison holds even when the average input law is prescribed. Above one,
+keeping this average can fail. At infinity, rounding the expected counts
+gives an explicit common law that strictly improves every heterogeneous
+tuple. A finite minimization then gives the optimal value and all
+optimizers. With four draws on five symbols, uniform inputs are strictly
+locally optimal at infinity but globally suboptimal.
+
+For two draws the count vector is equivalent to the sum on a Sidon set. We
+classify the maximizers at all orders. With at least three symbols the
+uniform law is uniquely optimal at every positive order. On two symbols, two
+biased maximizers emerge above a critical order of approximately 3.65986. We
+also obtain a sharp Shannon stability bound for two draws and the sum
+capacity of the noiseless vector adder with joint decoding for any number of
+senders.
 \end{abstract}
-\begin{IEEEkeywords}
-R\'enyi entropy, Sidon sets, multinomial distributions, multiple-access channels.
-\end{IEEEkeywords}
+
+\medskip
+\noindent\textbf{Keywords:} R\'enyi entropy; Sidon sets; multinomial
+distributions; multiple-access channels.
+\end{titlepage}
+
+\pagenumbering{arabic}
+\doublespacing
 
 \section{Introduction}
-Suppose $h$ senders independently choose one of $n$ symbols. A receiver sees the number of occurrences of each symbol but cannot tell who sent what. If the senders want to maximize the entropy of this observation, could they gain by adopting different laws?
+Suppose $h$ senders independently choose one of $n$ symbols. A receiver sees the
+number of occurrences of each symbol but cannot tell who sent what. If the senders
+want to maximize the entropy of this observation, could they gain by adopting
+different laws?
 
 For each fixed positive R\'enyi order the answer is no. Any tuple containing two distinct laws admits a strictly better common law (Corollary~\ref{identical}). The choice of common law matters. With four draws on five symbols, the most likely count vector under uniform inputs has probability $24/625$. If all four senders use $(2,1,1,1,1)/6$, this probability falls to $1/27$, the smallest attainable value. Uniform inputs are nevertheless a strict local maximum of min-entropy.
 
-With two senders the observation is an unordered pair. Uniform inputs give probability $1/n^2$ to each repeated symbol and $2/n^2$ to each pair of distinct symbols. This case admits a complete solution and connects the count problem to addition on Sidon sets.
+With two senders the observation is an unordered pair. Uniform inputs give
+probability $1/n^2$ to each repeated symbol and $2/n^2$ to each pair of distinct
+symbols. This case admits a complete solution and connects the count problem to
+addition on Sidon sets.
 
-Let $A=\{a_1,\dots,a_n\}$ be a finite nonempty subset of an abelian group. We use the Sidon convention of \cite[Def.~2.1]{gu}. Equality of two sums of two terms implies equality of the corresponding multisets, with repetitions allowed. For independent $X,Y$ on $A$ with respective laws $p,q$, the sum $S=X+Y$ therefore has masses
+Let $A=\{a_1,\dots,a_n\}$ be a finite nonempty subset of an abelian group. We use the Sidon convention of \citep[Def.~2.1]{gu}. Equality of two sums of two terms implies equality of the corresponding multisets, with repetitions allowed. For independent $X,Y$ on $A$ with respective laws $p,q$, the sum $S=X+Y$ therefore has masses
 \begin{equation}\label{masses}
  d_i=p_iq_i,\qquad c_{ij}=p_iq_j+p_jq_i\quad(i<j).
 \end{equation}
@@ -57,16 +102,23 @@ Write $H$ for Shannon entropy in bits. For a law $r$ and $0<\alpha<\infty$ other
 Logs are binary unless denoted by $\ln$. We use $H_1=H$, $H_0=\log|\operatorname{supp}r|$ and $H_\infty=-\log\max_i r_i$. Denote the uniform law on $A$ by $\Un$.
 
 \subsection{Relation to the union channel}
-The two-user union channel outputs the set of transmitted symbols. Its singleton $\{i\}$ corresponds to $2a_i$, and $\{i,j\}$ with $i\ne j$ to $a_i+a_j$. This bijection preserves every entropy above. The Shannon maximum is the classical sum capacity without feedback of this deterministic channel \cite{cw81,ahlswede17,jiang19}. The optimization in \cite[Sec.~4.3, Th.~4.11]{ahlswede17} is over all product input distributions. The average capacity recalled in \cite{jiang19} is $1-(n-1)/(2n\log n)$ for $n\ge2$. Multiplying by $2\log n$ gives the maximum output entropy in bits.
+The two-user union channel outputs the set of transmitted symbols. Its singleton $\{i\}$ corresponds to $2a_i$, and $\{i,j\}$ with $i\ne j$ to $a_i+a_j$. This bijection preserves every entropy above. The Shannon maximum is the classical sum capacity without feedback of this deterministic channel \citep{cw81,ahlswede17,jiang19}. The optimization in \citep[Sec.~4.3, Th.~4.11]{ahlswede17} is over all product input distributions. The average capacity recalled in \citep{jiang19} is $1-(n-1)/(2n\log n)$ for $n\ge2$. Multiplying by $2\log n$ gives the maximum output entropy in bits.
 
-Gu \cite[Conj.~5.8]{gu} records the same Shannon assertion in Sidon terminology, attributing it to Ganesh Ajjanagadde. Section~\ref{shannon} gives a direct proof with a sharp deficit bound. For R\'enyi orders from zero through $1.29856\ldots$, Gu's Proposition~5.9 proves uniform optimality under the additional restriction $p=q$. Proposition~5.10 exhibits failure even with $p=q$ on two symbols above the unique root $\beta\in(3,4)$ of
+\citet[Conj.~5.8]{gu} records the same Shannon assertion in Sidon terminology, attributing it to Ganesh Ajjanagadde. Section~\ref{shannon} gives a direct proof with a sharp deficit bound. For R\'enyi orders from zero through $1.29856\ldots$, Gu's Proposition~5.9 proves uniform optimality under the additional restriction $p=q$. Proposition~5.10 exhibits failure even with $p=q$ on two symbols above the unique root $\beta\in(3,4)$ of
 \begin{equation}\label{beta}
                  2\beta-1=2^{\beta-1}.
 \end{equation}
-Hillion and Johnson \cite[Lemma~4.3]{hj} found the same local obstruction for the Tsallis entropy of two identical coins. At a fixed order both entropies rank laws by the same power sum. Wang \cite[Th.~1.1]{wang} shows that joint concavity in Bernoulli parameters fails at every order above one. A loss of joint concavity alone does not determine the global maximizers.
+\citet[Lemma~4.3]{hj} found the same local obstruction for the
+Tsallis entropy of two identical coins. At a fixed order both entropies rank laws
+by the same power sum. \citet[Th.~1.1]{wang} shows that joint concavity in
+Bernoulli parameters fails at every order above one. A loss of joint concavity
+alone does not determine the global maximizers.
 
 \subsection{Main results}
-For two draws on two symbols, biasing the inputs can reduce the largest output mass. With three symbols, each symbol appears in two off-diagonal pairs. Their combined mass will rule out improvement at every order. The following result describes the transition, including all equality cases.
+For two draws on two symbols, biasing the inputs can reduce the largest output
+mass. With three symbols, each symbol appears in two off-diagonal pairs. Their
+combined mass will rule out improvement at every order. The following result
+describes the transition, including all equality cases.
 
 \begin{theorem}\label{main}
 For independent inputs on a finite Sidon set the maximizing pairs of laws are as follows.
@@ -89,11 +141,30 @@ When the optimum is uniform, its value for finite $\alpha\ne1$ is
 \end{equation}
 At one the value is $2\log n-1+1/n$. At infinity it is $2\log n-1$ for $n\ge3$. For the binary supercritical regime substitute $(a_\alpha^2,2a_\alpha(1-a_\alpha),(1-a_\alpha)^2)$ in the entropy definition. The binary min-entropy maximum is $\log(9/4)$.
 
-Achieving all $n(n+1)/2$ possible outputs requires every diagonal mass to be positive. Conversely, full support gives every output. This proves the order-zero claim.
+Achieving all $n(n+1)/2$ possible outputs requires every diagonal mass to be
+positive. Conversely, full support gives every output. This proves the order-zero
+claim.
 
-Sections~\ref{shannon}--\ref{triple} prove the two-input theorem. Section~\ref{binary} also determines the onset of binary bias and the resulting entropy gain. In Section~\ref{many} we turn to $h$ independent inputs, observing their count vector. For orders through one, prescribing the average input distribution makes identical inputs optimal. This yields an exact capacity formula with joint decoding. Section~\ref{high} shows that at high orders uniform inputs can be strictly locally optimal even when a biased law performs better. Section~\ref{reduction} determines all maximizers at infinity. It also proves that every maximizer has identical input laws at each finite order above one. We use stable and Lorentzian polynomials to select the comparison law. For binary samples, a single binomial law suffices simultaneously at all finite positive orders.
+Sections~\ref{shannon}--\ref{triple} prove the two-input theorem.
+Section~\ref{binary} also determines the onset of binary bias and the resulting
+entropy gain. In Section~\ref{many} we turn to $h$ independent inputs, observing
+their count vector. For orders through one, prescribing the average input
+distribution makes identical inputs optimal. This yields an exact capacity formula
+with joint decoding. Section~\ref{high} shows that at high orders uniform inputs
+can be strictly locally optimal even when a biased law performs better.
+Section~\ref{reduction} determines all maximizers at infinity. It also proves that
+every maximizer has identical input laws at each finite order above one. We use
+stable and Lorentzian polynomials to select the comparison law. For binary
+samples, a single binomial law suffices simultaneously at all finite positive
+orders.
 
-Two different comparisons underlie the general result. Through order one we average pairs of input laws while preserving their mean. Above one this operation can decrease entropy even for two coins. We instead construct a polynomial whose coefficients weight the count vectors. At finite orders the weights have full support on the active alphabet. At infinity only coordinatewise roundings of the mean counts are needed. This localization gives the equality cases directly, since strictness at finite orders alone need not survive a limit.
+Two different comparisons underlie the general result. Through order one we
+average pairs of input laws while preserving their mean. Above one this operation
+can decrease entropy even for two coins. We instead construct a polynomial whose
+coefficients weight the count vectors. At finite orders the weights have full
+support on the active alphabet. At infinity only coordinatewise roundings of the
+mean counts are needed. This localization gives the equality cases directly, since
+strictness at finite orders alone need not survive a limit.
 
 \section{Sharp stability of the Shannon maximum}\label{shannon}
 Set $m=(p+q)/2$, $\delta=(p-q)/2$. Independently toss a fair coin to keep or reverse the order of $(X,Y)$, obtaining $(U,V)$. Both marginals are $m$. Conditional on the sum, there is one order on the diagonal and two equally likely orders off the diagonal. The diagonal probability is $p\cdot q$. Thus
@@ -109,7 +180,7 @@ Jensen's inequality applied to $f(x)+(1/\ln2-1)x^2$ yields
  F(\Un)-H(S)\ge(1/\ln2-1)\|m-\Un\|_2^2
                    +I(U;V)+\tfrac14\|p-q\|_2^2 .
 \end{equation}
-All terms on the right are nonnegative. In particular, this recovers the classical maximum \cite{cw81,ahlswede17} and shows that equality requires $p=q=\Un$.
+All terms on the right are nonnegative. In particular, this recovers the classical maximum \citep{cw81,ahlswede17} and shows that equality requires $p=q=\Un$.
 
 \begin{proposition}\label{sharp}
 For every $n\ge2$ the largest constant $c$ such that
@@ -118,15 +189,15 @@ For every $n\ge2$ the largest constant $c$ such that
 \]
 for all pairs of laws is $c=1/2$, in bits.
 \end{proposition}
-\begin{IEEEproof}
+\begin{proof}
 By Pinsker's inequality, $H(\Un)-H(m)\ge\|m-\Un\|_1^2/(2\ln 2)$. For a zero-sum vector the squared one-norm is at least twice the squared Euclidean norm, by separating its positive and negative parts. Thus
 \[
  F(\Un)-F(m)\ge (2/\ln2-1)\|m-\Un\|_2^2.
 \]
 The coefficient exceeds one. Apply \eqref{deficit} and the parallelogram identity. To see sharpness, take a nonzero zero-sum vector $v$ and $p=\Un+sv$, $q=\Un-sv$ for small $s$. The swapped law is $\Un\otimes\Un-s^2v\otimes v$, with uniform marginals. Its relative entropy from $\Un\otimes\Un$ is $O(s^4)$ by Taylor expansion at a positive law. Hence the deficit is $s^2\|v\|_2^2+O(s^4)$, while the sum of squared distances is $2s^2\|v\|_2^2$.
-\end{IEEEproof}
+\end{proof}
 
-Independence is essential. On $\{0,1\}$ a joint law placing mass $1/3$ on each of $(0,0),(0,1),(1,1)$ has sum entropy $\log 3>3/2$. The Sidon hypothesis matters as well. On $\{0,1,2\}\subset\Z$ uniform inputs give masses $(1,2,3,2,1)/9$. Replacing one input by the uniform law on the endpoints gives $(1,1,2,1,1)/6$ and increases entropy. This arithmetic progression belongs to the interval problem studied by Kova\v{c}evi\'c \cite{interval}.
+Independence is essential. On $\{0,1\}$ a joint law placing mass $1/3$ on each of $(0,0)$, $(0,1)$, and $(1,1)$ has sum entropy $\log 3>3/2$. The Sidon hypothesis matters as well. On $\{0,1,2\}\subset\Z$ uniform inputs give masses $(1,2,3,2,1)/9$. Replacing one input by the uniform law on the endpoints gives $(1,1,2,1,1)/6$ and increases entropy. This arithmetic progression belongs to the interval problem studied by \citet{interval}.
 
 \section{The exceptional binary alphabet}\label{binary}
 For two independent Bernoulli inputs with parameters $s,t$ the three output probabilities are
@@ -166,8 +237,9 @@ As $\alpha\to\infty$,
  \tfrac23-a_\alpha=\frac{2\ln2}{9(\alpha-1)}+O((\alpha-1)^{-2}).
 \end{equation}
 \end{proposition}
-\begin{IEEEproof}
-The right side of \eqref{der} is analytic in $(\epsilon,w^2)$ near zero after removing the singularity. Its expansion is
+\begin{proof}
+The right side of \eqref{der} is analytic in $(\epsilon,w^2)$ near zero after
+removing the singularity. Its expansion is
 \[
  -A_0\epsilon+B_0 w^2+O((|\epsilon|+w^2)^2).
 \]
@@ -183,17 +255,17 @@ For the other limit put $t=\alpha-1$ and $w=w_\alpha$. The root equation becomes
  2t(w_*-w)=\ln(1-e^{-2(2t+1)w})-\ln(1-e^{-2w}).
 \]
 As $w\to w_*$ the right side tends to $\ln 2$. Hence $w_*-w=O(1/t)$, and substitution gives $\ln2+O(1/t)$ on the right. Since $da/dw=4/9$ at $w_*$, \eqref{tail} follows.
-\end{IEEEproof}
+\end{proof}
 
 \subsection{Lifting a uniform maximum}
 \begin{lemma}\label{lift}
 At any fixed finite positive order, if two uniform inputs uniquely maximize the entropy for an alphabet of size $b\ge2$ with distinct unordered sums, they do so for every Sidon alphabet of size $n\ge b$.
 \end{lemma}
-\begin{IEEEproof}
+\begin{proof}
 Choose $b$ indices $J$ and replace the probabilities of each law on $J$ by their average there. The output masses omitting $J$ stay fixed. For every outside index $\ell$, the $b$ masses $p_iq_\ell+p_\ell q_i$ for $i\in J$ are averaged. The internal masses have total $W=p(J)q(J)$. When $W>0$ their conditional distribution is the $b$-symbol problem on the two restricted, normalized laws. Its entropy strictly improves unless both were uniform. This comparison applies to the full power sum by the common factor $W^\alpha$, and to Shannon entropy by conditioning on the group of masses. When $W=0$ there is no internal contribution.
 
 A maximum exists by compactness. At a maximum choose one index of positive $p$ mass and one of positive $q$ mass, and include them in $J$. Both laws must be uniform and positive on $J$. Now any $b$-set containing a common positive index has the same property. This forces both laws to be uniform everywhere.
-\end{IEEEproof}
+\end{proof}
 Taking $b=2$ finishes all finite positive orders through $\beta$. Notice that this averaging mixes \emph{symbols within each law}. Averaging the two senders' laws with each other is a different operation, considered in Section~\ref{many}.
 
 \section{Why three symbols change the answer}\label{triple}
@@ -223,7 +295,7 @@ For $\alpha\ge3$ and $0\le x\le3$,
 \]
 with equality only at one.
 \end{lemma}
-\begin{IEEEproof}
+\begin{proof}
 Put $t=\alpha-1$. For $0<x<3/2$ put $z=x/(3-x)\in(0,1)$. Differentiating the first branch gives
 \begin{equation}\label{curv}
  \frac{f_\alpha''(x)}{\alpha [x(3-x)]^t}
@@ -258,7 +330,7 @@ It holds strictly at $13$ since $4\cdot9^{13}>17\cdot8^{13}$, and the secant slo
 To extend beyond $3/2$ we also need the slope there. We have
 $f_\alpha'(3/2)=2\alpha(3/2)^{2\alpha-1}$ and $f_\alpha'(1)=\alpha(2+2^{\alpha-1})$.
 After division by $\alpha 2^{\alpha-1}$ the former is $(8/3)(9/8)^\alpha$ and the latter is $1+2^{2-\alpha}$. The first exceeds $8/3$ whereas the second is at most $1+2^{-11}$. Convexity of the second branch completes the proof.
-\end{IEEEproof}
+\end{proof}
 
 
 
@@ -278,7 +350,8 @@ For $h=2$, \eqref{deficit} already compares the output to that of identical draw
 \[
  B=\sum_{j=1}^h\|p_j-m\|_2^2,\qquad Q_\alpha(P)=\sum_z P(z)^\alpha,
 \]
-where $z$ ranges over nonnegative integer count vectors of total $h$ on the retained coordinates. Thus $M(z)>0$ throughout.
+where $z$ ranges over nonnegative integer count vectors of total $h$ on the
+retained coordinates. Thus $M(z)>0$ throughout.
 
 \begin{theorem}\label{fixed}
 For $0<\alpha\le1$, $H_\alpha(P)\le H_\alpha(M)$, with equality exactly when every $p_j=m$. More precisely, for $0<\alpha<1$,
@@ -293,9 +366,14 @@ At one, writing $D$ for relative entropy in bits,
 For every $\alpha>1$, including infinity, the entropy comparison fails in general, already for two binary draws.
 \end{theorem}
 
-For two categories the counts are determined by the number of successes. In this case the qualitative comparison below one also follows by permuting the parameters and applying Wang's joint concavity theorem \cite{wang}. At one, the convex-order argument of Hoeffding \cite{hoeff} applies to each $\log(Z_i!)$ in the multinomial cross-entropy, as in the entropy comparison of Yu \cite{yu}. We obtain both quantitative bounds from one calculation.
+For two categories the counts are determined by the number of successes. In this
+case the qualitative comparison below one also follows by permuting the parameters
+and applying the joint concavity theorem of \citet{wang}. At one, the convex-order
+argument of \citet{hoeff} applies to each $\log(Z_i!)$ in the
+multinomial cross-entropy, as in the entropy comparison of \citet{yu}. We
+obtain both quantitative bounds from one calculation.
 
-\begin{IEEEproof}
+\begin{proof}
 Fix $\gamma>0$ and set $W(z)=M(z)^{-\gamma}$. We first show
 \begin{equation}\label{moment}
  \E_M W-\E_P W\ \ge\ \tfrac12 c_\gamma B,\qquad
@@ -328,19 +406,21 @@ Now take $\gamma=1-\alpha$ for $0<\alpha<1$. The tangent inequality for $x^\alph
  Q_\alpha(M)-Q_\alpha(P)
  \ge \alpha(\E_M W-\E_P W).
 \]
-This proves \eqref{low}. To retain relative entropy at one, take the limit in \eqref{moment} itself. Subtracting the constant weight one and dividing by $\gamma\ln 2$ gives in the limit $\gamma\downarrow0$
+This proves \eqref{low}. To retain relative entropy at one, take the limit in
+\eqref{moment} itself. Subtracting the constant weight one and dividing by
+$\gamma\ln 2$ gives in the limit $\gamma\downarrow0$
 \[
  \E_M[-\log M]-\E_P[-\log M]=H(M)-H(P)-D(P\Vert M)
  \ \ge\ \tfrac12 B\log\frac h{h-1}.
 \]
 All sums are finite. Both bounds force $B=0$ for equality of entropies, and then $P=M$.
 
-For the converse we use Wang's perturbation \cite[Sec.~3.1]{wang}. With Bernoulli parameters $p+s,p-s$ and $v=s^2$, the output law is $((1-p)^2-v,2p(1-p)+2v,p^2-v)$. At $v=0$ its power sum has derivative
+For the converse we use the perturbation of \citet[Sec.~3.1]{wang}. With Bernoulli parameters $p+s,p-s$ and $v=s^2$, the output law is $((1-p)^2-v,2p(1-p)+2v,p^2-v)$. At $v=0$ its power sum has derivative
 \[
  \alpha\left(2[2p(1-p)]^{\alpha-1}-p^{2(\alpha-1)}-(1-p)^{2(\alpha-1)}\right).
 \]
 For fixed finite $\alpha>1$ this tends to $-\alpha$ as $p\downarrow0$. Choose $p$ small enough first and then $0<|s|<p$ small enough. Entropy increases at unchanged mean. For $0<p<1/3$ the first atom is strictly largest at $s=0$ and decreases for small nonzero $s$, proving the assertion at infinity.
-\end{IEEEproof}
+\end{proof}
 
 For $h=2$ the Shannon bound is exact. The swapped pair and the product law $m\otimes m$ have the same conditional ordering given the counts. Hence $D(P\Vert M)=I(U;V)$, and $B/2=\|\delta\|_2^2$ in \eqref{deficit}. The fixed-mean counterexample for $1<\alpha\le\beta$ is compatible with Theorem~\ref{main} because its mean is biased.
 
@@ -352,10 +432,11 @@ On a finite $B_h$ set the sum of $h$ independent inputs has a unique maximizing 
 \end{equation}
 where $\lambda_h=h[1-(h-1)\ln(h/(h-1))]\ge1/2$.
 \end{corollary}
-\begin{IEEEproof}
-By Theorem~\ref{fixed} we need only optimize $\Mult(h,m)$. For $0<\alpha<1$, average two category probabilities of positive total. Conditional on the other counts, the remaining $k$ draws split binomially between these categories. The conditioning masses are unchanged. For $k>0$ the power sum of this split is uniquely maximized at the fair split by reflection and strict concavity in the common parameter \cite[Th.~1.1(i)]{wang}. Concavity on the closed interval rules out a tie at an endpoint. The full power sum weights each conditional power sum by the conditioning mass raised to $\alpha$. Since $k=h$ occurs with positive probability, any unequal pair improves strictly. Compactness gives the result.
+\begin{proof}
+By Theorem~\ref{fixed} we need only optimize $\Mult(h,m)$. For $0<\alpha<1$, average two category probabilities of positive total. Conditional on the other counts, the remaining $k$ draws split binomially between these categories. The conditioning masses are unchanged. For $k>0$ the power sum of this split is uniquely maximized at the fair split by reflection and strict concavity in the common parameter \citep[Th.~1.1(i)]{wang}. Concavity on the closed interval rules out a tie at an endpoint. The full power sum weights each conditional power sum by the conditioning mass raised to $\alpha$. Since $k=h$ occurs with positive probability, any unequal pair improves strictly. Compactness gives the result.
 
-At one we quantify the classical multinomial maximum \cite{mateev,shepp}. Use natural logs temporarily. The multinomial formula gives
+At one we quantify the classical multinomial maximum \citep{mateev,shepp}. Use
+natural logs temporarily. The multinomial formula gives
 \[
  (\ln 2)H(M)=-\ln(h!)+\sum_i F_h(m_i),\qquad
  F_h(x)=-hx\ln x+\E_{K\sim\Bin(h,x)}\ln(K!).
@@ -375,11 +456,11 @@ Since $Y\ge1/(h-1)$ and $y-\ln(1+y)$ is increasing for $y\ge0$, we get
  F_h''(x)\le -h(1-x)^{h-1}/x-\lambda_h\le-\lambda_h .
 \]
 The bound $\lambda_h\ge1/2$ follows by integrating $t/(1+t)$ from zero to $1/(h-1)$ and bounding the denominator by $h/(h-1)$. Jensen's inequality for $F_h(x)+\lambda_h x^2/2$, extended continuously to the endpoints, now gives \eqref{global} together with \eqref{quant}. At $h=2$ this recovers \eqref{stab}.
-\end{IEEEproof}
+\end{proof}
 
 
 \subsection{Sum capacity with joint decoding}
-For $h$ senders the union of the symbols may no longer determine their multiplicities. The noiseless vector adder retains the counts. Sender $j$ chooses a unit coordinate vector, and the receiver sees their sum $Z$. This is the coordinated model of \cite{fz} and \cite[Sec.~II]{frz}, with independent messages and joint decoding. The distinction from a sum of individual mutual informations matters here.
+For $h$ senders the union of the symbols may no longer determine their multiplicities. The noiseless vector adder retains the counts. Sender $j$ chooses a unit coordinate vector, and the receiver sees their sum $Z$. This is the coordinated model of \citet{fz} and \citet[Sec.~II]{frz}, with independent messages and joint decoding. The distinction from a sum of individual mutual informations matters here.
 
 \begin{corollary}\label{capacity}
 For $h$ senders and $n$ symbols, the ordinary sum capacity without feedback, in bits per use, is
@@ -391,15 +472,18 @@ Among product input laws the only optimizer is the uniform tuple. If $n\to\infty
                  C(n,h)/n\longrightarrow H(\operatorname{Pois}(\rho)).
 \]
 \end{corollary}
-\begin{IEEEproof}
-In the sum-capacity expression of \cite[Sec.~II]{frz} determinism gives $I(X_1,\ldots,X_h;Z)=H(Z)$. Time sharing cannot improve the maximum of this sum. Corollary~\ref{manymax} shows that the uniform-input lower bound is exact. The multinomial formula gives \eqref{C}. For the limit, $K$ converges in law to a Poisson variable $N$ of mean $\rho$, and $\E e^K\le\exp((e-1)h/n)$ ensures uniform integrability of $\log(K!)$. Stirling's formula yields
+\begin{proof}
+Determinism reduces the sum-capacity objective to $I(X_1,\ldots,X_h;Z)=H(Z)$ \citep[Sec.~II]{frz}. Time sharing cannot improve the maximum of this sum. Corollary~\ref{manymax} shows that the uniform-input lower bound is exact. The multinomial formula gives \eqref{C}. For the limit, $K$ converges in law to a Poisson variable $N$ of mean $\rho$, and $\E e^K\le\exp((e-1)h/n)$ ensures uniform integrability of $\log(K!)$. Stirling's formula yields
 \[
  C(n,h)/n\longrightarrow \rho\log(e/\rho)+\E\log(N!)=H(N).
 \]
-\end{IEEEproof}
+\end{proof}
 
 \section{Local behavior and optimality near order one}\label{high}
-We now ask how much of Theorem~\ref{main} survives for $h\ge2$ independent draws on $n\ge2$ symbols. A divisibility test settles local optimality at high orders. We compare this local criterion with the exact global solution at infinity in Section~\ref{reduction}.
+We now ask how much of Theorem~\ref{main} survives for $h\ge2$ independent draws
+on $n\ge2$ symbols. A divisibility test settles local optimality at high orders.
+We compare this local criterion with the exact global solution at infinity in
+Section~\ref{reduction}.
 
 
 Let $M_*=\Mult(h,\Un)$ as before. For finite $\alpha>1$ define
@@ -412,7 +496,7 @@ The covariance on the zero-sum subspace is $L_\alpha$ times the identity by perm
 \begin{theorem}\label{local}
 If $\alpha L_\alpha>h/n$, the uniform tuple is a strict local maximum of $H_\alpha(P)$. If $\alpha L_\alpha<h/n$, it is a saddle point. For all sufficiently large finite orders and at infinity the tuple is a strict local maximum when $r>0$, and a saddle point when $r=0$. For every fixed $(n,h)$, it is also the unique global maximum throughout some interval $1\le\alpha<1+\eta_{n,h}$ with $\eta_{n,h}>0$.
 \end{theorem}
-\begin{IEEEproof}
+\begin{proof}
 First $L_\alpha<h/n$. Condition on all counts except $Z_1,Z_2$, leaving a total of $l$ draws in these two cells. The conditional weights are proportional to $\binom{l}{j}^{\alpha}$ for $Z_1=j$. Relative to a fair binomial law the extra weight $\binom{l}{j}^{\alpha-1}$ decreases as $|2j-l|$ increases. Its covariance with $(2j-l)^2$ is nonpositive, strictly negative for $l\ge2$, by taking two independent copies and multiplying their differences. Thus $\E_{\nu_\alpha}(Z_1-Z_2)^2<\E_{\nu_\alpha}l=2h/n$, proving the claim.
 
 Write $p_j=\Un+d_j$, where each $d_j$ sums to zero. Put $v=h^{-1}\sum_j d_j$, $B=\sum_j\|d_j-v\|_2^2$ and $s^2=\sum_j\|d_j\|_2^2$. Conditional on $Z=z$ under uniform inputs, the ordered sample is a uniform permutation of the multiset. Expanding the likelihood ratio $\prod_j(1+n d_{j,X_j})$ and averaging over these permutations gives
@@ -437,7 +521,8 @@ The modes of $M_*$ have $r$ coordinates $k+1$ and the rest $k$, by moving one co
  L_\infty=\lim_{\alpha\to\infty} L_\alpha
    =\frac{r(n-r)}{n(n-1)} .
 \]
-Consequently $\alpha L_\alpha$ tends to infinity if $r>0$ and to zero otherwise. This proves the assertion for large finite orders.
+Consequently $\alpha L_\alpha$ tends to infinity if $r>0$ and to zero otherwise.
+This proves the assertion for large finite orders.
 
 At infinity only the modes of $M_*$ need be considered in a neighborhood of the uniform tuple, by finiteness and the strict gap to other masses. If $r=0$ the sole mode has $z=h\Un$, and \eqref{ratio} gives quadratic terms of opposite signs along $B=0$ and $v=0$. If $r>0$, the centered modes span the zero-sum subspace, since differences of modes include all $e_i-e_j$. They average to zero, so $\max_z z\cdot v\ge c\|v\|_2$ over the modes for a constant $c>0$, by compactness of the unit sphere in that subspace.
 Suppose a sequence of nonzero perturbations with $s\to0$ does not increase the largest atom. By \eqref{ratio}, $\|v\|_2=O(s^2)$, so $B=s^2+O(s^4)$. Averaging \eqref{ratio} over modes gives an increase in the mean ratio of
@@ -447,12 +532,14 @@ Suppose a sequence of nonzero perturbations with $s\to0$ does not increase the l
 a contradiction.
 
 Finally, \eqref{global} implies a negative definite entropy Hessian at order one on the product of the tangent spaces, since $s^2=h\|v\|_2^2+B$. All count probabilities are positive near the uniform tuple. There the entropy is smooth jointly in the input laws and the order, with a removable singularity at one. By symmetry the uniform tuple is stationary for every order. The Hessian remains negative definite on a common small convex neighborhood for orders sufficiently close to one. Outside that neighborhood the strict Shannon gap persists by compactness and $H_\alpha(P)\le H(P)$ for $\alpha>1$, since $H_\alpha(M_*)\to H(M_*)$.
-\end{IEEEproof}
+\end{proof}
 
 For $h=n=2$, $L_\alpha=4/(2+2^\alpha)$, so the degenerate case above order one is exactly \eqref{beta}. The binary analysis was needed to resolve that equality.
 
 \section{Identical inputs suffice above order one}\label{reduction}
-We first solve the min-entropy problem by rounding the expected counts. We then adapt the polynomial argument to each finite order above one. The two comparisons use different common laws.
+We first solve the min-entropy problem by rounding the expected counts. We then
+adapt the polynomial argument to each finite order above one. The two comparisons
+use different common laws.
 
 \subsection{A common law from rounded expected counts}
 We determine a common input law directly from the expected counts of arbitrary independent draws. The comparison uses only outcomes within one rounding step of those expectations. Put $\mu_i=hm_i$, $d_i=\floor{\mu_i}$, $\ell_i=\ceil{\mu_i}$, $s=\sum_i\ell_i$ and $q=\ell/s$. Define
@@ -460,7 +547,8 @@ We determine a common input law directly from the expected counts of arbitrary i
  \mathcal C=\{z\in\Z^n:d\le z\le\ell,\ \textstyle\sum_i z_i=h\},
  \qquad b(0)=1,\quad b(j)=j^j/j!\quad(j\ge1).
 \]
-The inequalities defining $\mathcal C$ are coordinatewise. We retain unused symbols here, so $d_i=\ell_i=0$ on each such coordinate.
+The inequalities defining $\mathcal C$ are coordinatewise. We retain unused
+symbols here, so $d_i=\ell_i=0$ on each such coordinate.
 
 \begin{theorem}\label{rounding}
 For any $h\ge2$ independent draws on $n\ge2$ symbols,
@@ -474,7 +562,7 @@ Equality in the inequality holds exactly when $p_1=\cdots=p_h=q$.
 
 Every $z\in\mathcal C$ is a mode for $q$. Indeed, for a positive integer $j$, the sequence $j^t/t!$ has maximum $b(j)$ at both $t=j-1$ and $t=j$, by adjacent ratios. This gives the last equality in \eqref{rounded}, with $0^0=1$. In particular, the asserted inputs attain equality. For the converse we shall average over $\mathcal C$ with carefully chosen weights.
 
-The case of integer expected counts illustrates the connection to the van der Waerden permanent bound \cite{gurvits}. Omit unused symbols and repeat the column $(p_j(i)/\mu_i)_{j=1}^h$ exactly $\mu_i$ times for each $i$. The resulting matrix is doubly stochastic. Its permanent is $P(\mu)\prod_i\mu_i!/\mu_i^{\mu_i}$, so the classical bound $h!/h^h$ gives \eqref{rounded} in this case. For fractional expected counts one cannot repeat a column a fractional number of times. We instead weight several nearby count vectors while preserving their mean.
+The case of integer expected counts illustrates the connection to the van der Waerden permanent bound \citep{gurvits}. Omit unused symbols and repeat the column $(p_j(i)/\mu_i)_{j=1}^h$ exactly $\mu_i$ times for each $i$. The resulting matrix is doubly stochastic. Its permanent is $P(\mu)\prod_i\mu_i!/\mu_i^{\mu_i}$, so the classical bound $h!/h^h$ gives \eqref{rounded} in this case. For fractional expected counts one cannot repeat a column a fractional number of times. We instead weight several nearby count vectors while preserving their mean.
 
 Discard coordinates with $\mu_i=0$ until the end of the proof. Let $F=\{i:d_i<\ell_i\}$ and $k=h-\sum_i d_i$. Then $\mathcal C$ consists of $d+\mathbf 1_J$ for $J\subseteq F$ of size $k$. When $F$ is nonempty, $1\le k<|F|$. A real polynomial is called stable if it does not vanish when every argument has positive imaginary part. Write $e_k$ for the elementary symmetric polynomial of degree $k$.
 
@@ -486,7 +574,7 @@ There are positive weights $\lambda_z$ on $\mathcal C$ summing to one such that
 \]
 is stable. For every positive vector $v$, writing $c=\mu\cdot v/h$, we have $g(v)\le c^h$. Equality forces $v_i=c$ for every $i$ with $d_i>0$, and for every $i\in F$ if $k\ge2$.
 \end{lemma}
-\begin{IEEEproof}
+\begin{proof}
 If $F$ is empty take $g(y)=y^d$. Otherwise put $r_i=\mu_i-d_i$ on $F$ and minimize
 \[
  \ln\sum_{\substack{J\subseteq F\\ |J|=k}}
@@ -497,7 +585,10 @@ For any unit vector on this subspace the sum of the $k$ largest entries strictly
 \[
  g(y)=y^d\,\frac{e_k((a_i y_i)_{i\in F})}{e_k(a)}
 \]
-has the required first derivatives and weights. Stability follows by differentiating $\prod_{i\in F}(t+a_i y_i)$ in $t$ exactly $|F|-k$ times and evaluating at zero. When all $y_i$ are in the upper half-plane, all roots in $t$ stay in the open lower half-plane by the Gauss--Lucas theorem.
+has the required first derivatives and weights. Stability follows by
+differentiating $\prod_{i\in F}(t+a_i y_i)$ in $t$ exactly $|F|-k$ times and
+evaluating at zero. When all $y_i$ are in the upper half-plane, all roots in $t$
+stay in the open lower half-plane by the Gauss--Lucas theorem.
 
 By homogeneity, stability and real coefficients,
 \[
@@ -507,17 +598,17 @@ By homogeneity, stability and real coefficients,
 Indeed the roots are real and negative, and the leading two coefficients follow from the normalization and gradient. Arithmetic--geometric mean proves the bound. Equality gives $\gamma_j=c$ for all $j$, forcing $v_i=c$ whenever $d_i>0$ by the monomial factor.
 
 Suppose $k\ge2$. Removing that factor yields $e_k((a_i(v_i+t))_{i\in F})=e_k(a)(t+c)^k$. Set $b_i'=a_i(v_i-c)$ on $F$. By homogeneity $e_k(a+u b')=e_k(a)>0$ for all real $u$. Now $e_k(a+u b'+t\mathbf 1)$ has only real roots in $t$. They start negative at $u=0$ and remain negative by continuity, since the leading coefficient is constant and no root can pass through zero. In particular the coefficients of $t^{k-1}$ and $t^{k-2}$, positive multiples of $e_1(a+u b')$ and $e_2(a+u b')$, are positive for every $u$. Hence $\sum b'_i=0$ and $e_2(b')\ge0$. As $2e_2(b')=-\sum (b'_i)^2$, this gives $b'=0$.
-\end{IEEEproof}
+\end{proof}
 
-\begin{IEEEproof}[Proof of Theorem~\ref{rounding}]
+\begin{proof}[Proof of Theorem~\ref{rounding}]
 Use the polynomial of Lemma~\ref{weights} and write $p_{ji}=p_j(i)$. Form
 \[
  y_i(x)=\frac{\sum_{j=1}^h p_{ji}x_j}{\mu_i},
  \qquad R(x)=g(y(x)).
 \]
-The substitution and coefficient pairing here and in Theorem~\ref{finite} follow the general argument for a product of linear forms in Sra \cite[discussion following (4.21)]{sra}. We use different weights in the two applications to compare a peak probability and a power sum, respectively. Each form maps the product of upper half-planes into the upper half-plane. Thus $R$ is stable, homogeneous of degree $h$ in $h$ variables, with nonnegative coefficients. We have $R(\mathbf 1)=1$ and $\partial_jR(\mathbf 1)=\sum_i p_{ji}=1$. Weighted arithmetic--geometric mean applied to its monomials therefore gives $R(x)\ge\prod_jx_j$ for $x>0$, with equality at $\mathbf 1$.
+The substitution and coefficient pairing here and in Theorem~\ref{finite} follow the general argument for a product of linear forms in \citet[discussion following (4.21)]{sra}. We use different weights in the two applications to compare a peak probability and a power sum, respectively. Each form maps the product of upper half-planes into the upper half-plane. Thus $R$ is stable, homogeneous of degree $h$ in $h$ variables, with nonnegative coefficients. We have $R(\mathbf 1)=1$ and $\partial_jR(\mathbf 1)=\sum_i p_{ji}=1$. Weighted arithmetic--geometric mean applied to its monomials therefore gives $R(x)\ge\prod_jx_j$ for $x>0$, with equality at $\mathbf 1$.
 
-The capacity of $R$, the infimum of $R(x)/\prod_j x_j$ for $x>0$, is thus one. By Gurvits's coefficient theorem and its equality case \cite[Cor.~2.5 and Th.~5.7 in the preprint]{gurvits},
+The capacity of $R$, the infimum of $R(x)/\prod_j x_j$ for $x>0$, is thus one. By Gurvits's coefficient theorem and its equality case \citep[Cor.~2.5 and Th.~5.7 in the preprint]{gurvits},
 \begin{equation}\label{cap}
  [x_1\cdots x_h]R\ \ge\ K:=h!/h^h,
 \end{equation}
@@ -544,10 +635,10 @@ Two or more zero floors would imply $h=1+\sum_i d_i\le1+(m_0-2)D_0\le(m_0-1)D_0$
 
 
 For each $x>0$, $\mu\cdot y(x)=\sum_jx_j$. Equality in \eqref{cap} gives $g(y(x))=((\sum_jx_j)/h)^h$. The claim forces every $y_i(x)$ to equal $(\sum_jx_j)/h$ on the positive orthant. Comparing coefficients yields $p_{ji}=\mu_i/h=q_i$ for all $i,j$. Restoring unused symbols preserves the conclusion.
-\end{IEEEproof}
+\end{proof}
 
 \subsection{The exact global optimum at infinity}
-The classical mode problem asks for the most probable counts under a given multinomial law \cite{legall}. We can now optimize that probability over all independent inputs. For each integer $s\in[h,h+n]$ write $s=nu_s+v_s$ with $0\le v_s<n$, and set
+The classical mode problem asks for the most probable counts under a given multinomial law \citep{legall}. We can now optimize that probability over all independent inputs. For each integer $s\in[h,h+n]$ write $s=nu_s+v_s$ with $0\le v_s<n$, and set
 \[
  D_s=\frac{h!}{s^h}\,b(u_s)^{n-v_s}b(u_s+1)^{v_s}.
 \]
@@ -559,7 +650,7 @@ For a sample of size $h\ge2$ on $n\ge2$ symbols,
 \end{equation}
 The minimizing index $s$ is unique. A tuple minimizes the peak probability if and only if all senders use the same permutation of the balanced law with $v_s$ entries $(u_s+1)/s$ and $n-v_s$ entries $u_s/s$.
 \end{theorem}
-\begin{IEEEproof}
+\begin{proof}
 For the rounded vector in Theorem~\ref{rounding}, $h\le s\le h+n$ and $\max_z P(z)\ge D(\ell)$. The ratio $b(j+1)/b(j)$ is one for $j=0$ and $(1+1/j)^j$ for $j\ge1$, strictly increasing with $j$. A balancing transfer strictly decreases the product whenever two entries differ by at least two. Thus $D(\ell)\ge D_s$ with equality precisely for balanced integer vectors. Conversely any balanced nonnegative integer vector $\ell$ of sum $s$ gives a law $\ell/s$ with largest atom $D_s$. Indeed choose $s-h$ of its $\min(n,s)\ge s-h$ positive entries and decrement them by one to get a count vector of total $h$. It attains every coordinate maximum in the product formula. Equality in Theorem~\ref{rounding} now gives all optimizers in \eqref{minmode}. Also,
 \[
  \frac{D_{s+1}}{D_s}=\left(\frac{s}{s+1}\right)^h
@@ -567,14 +658,14 @@ For the rounded vector in Theorem~\ref{rounding}, $h\le s\le h+n$ and $\max_z P(
 \]
 increases strictly. It never equals one. For $u_s=0$ this is immediate. Otherwise equality would give $(1+1/s)^h=(1+1/u_s)^{u_s}$, impossible because the reduced denominators satisfy $s^h>u_s^{u_s}$ for $1\le u_s<s$ and $u_s\le h$. This proves uniqueness of the minimizing index.
 
-\end{IEEEproof}
+\end{proof}
 
 \begin{corollary}\label{nonglobal}
 For every $n\ge5$ and $h=n-1$, uniform inputs are a strict local maximum but are globally suboptimal for all sufficiently large finite orders and at infinity, even when competing only against common input laws.
 \end{corollary}
-\begin{IEEEproof}
+\begin{proof}
 The local statement for arbitrary independent inputs follows from Theorem~\ref{local}. The uniform law gives mode probability $h!/n^h$. The candidate $(2,1,\ldots,1)/(n+1)$ in Theorem~\ref{mode} gives $2h!/(n+1)^h$. Their ratio, biased over uniform, is $2(n/(n+1))^{n-1}<1$ for $n\ge5$. Indeed $(x-1)\ln(1+1/x)$ is increasing for $x\ge1$, and $(6/5)^4>2$. The strict comparison persists for large finite orders by convergence to min-entropy.
-\end{IEEEproof}
+\end{proof}
 
 For example, with four draws on five symbols the largest atom drops from $24/625$ to $1/27$. Here $D_6<D_5,D_7$, so the only optimizing tuples at infinity use the same permutation of this biased law for every draw. One can see the failure of global optimality at a finite order without taking a limit. At order $128$ the biased power sum is at most $70(1/27)^{128}$, since there are $\binom84=70$ outcomes. This is below $5(24/625)^{128}$, a lower bound for the uniform power sum. Yet $L_{128}\ge 1/5$ by the minimum squared distance of an integer count vector from $h\Un$, so Theorem~\ref{local} gives strict local optimality.
 
@@ -591,7 +682,7 @@ Fix $1<\alpha<\infty$. For each positive expected count vector $\mu$ of total $h
 \end{equation}
 Consequently $H_\alpha(P)\le H_\alpha(M_r)$, with equality only if every input law equals $r$.
 \end{theorem}
-\begin{IEEEproof}
+\begin{proof}
 We construct a probability generating polynomial with full support
 \[
  g(y)=\sum_{|z|=h}\lambda_z y^z,\qquad
@@ -604,14 +695,14 @@ where $C$ normalizes the weights and $a_i>0$. To find $a_i=\exp(w_i)$ minimize
 \]
 With one active symbol the result is immediate. Otherwise the objective is bounded below by $h\max_i w_i-\mu\cdot w-\alpha\ln(h!)$. The linear growth rate is positive uniformly on the unit sphere of the subspace since $\mu_i>0$. The minimizer gives the prescribed gradient as in Lemma~\ref{weights}. It is unique since the Hessian is the covariance matrix of $z$ under the tilted weights and the support contains all $he_i$.
 
-We use the Lorentzian polynomial characterization of Br\"and\'en and Huh \cite[following Th.~2.25]{bh}. The support consists of all nonnegative integer vectors of total $h$, so it satisfies the required exchange condition (move a unit from any surplus to any deficit). It remains to check that each derivative $\partial^\nu g$ of order $h-2$ has Hessian with at most one positive eigenvalue. For its $(i,j)$ entry we have
+We use the Lorentzian polynomial characterization of \citet[following Th.~2.25]{bh}. The support consists of all nonnegative integer vectors of total $h$, so it satisfies the required exchange condition (move a unit from any surplus to any deficit). It remains to check that each derivative $\partial^\nu g$ of order $h-2$ has Hessian with at most one positive eigenvalue. For its $(i,j)$ entry we have
 \[
  \partial^{\nu+e_i+e_j}g
  =C\,\frac{a^{\nu+e_i+e_j}}{((\nu+e_i+e_j)!)^{\alpha-1}} .
 \]
 Dividing by $C a^\nu/(\nu!)^{\alpha-1}$, the matrix is $tt^{\mathsf T}$ minus a nonnegative diagonal matrix. Indeed $t_i=a_i/(\nu_i+1)^{\alpha-1}$ gives the off-diagonal entries $t_i t_j$, and each diagonal entry is $t_i^2((\nu_i+1)/(\nu_i+2))^{\alpha-1}$. This proves the required signature bound by restricting to $t^\perp$.
 
-Thus $g$ is Lorentzian. The substitution $R(x)=g(y(x))$ in the proof of Theorem~\ref{rounding} preserves this property, and both polynomials are strongly log-concave \cite[Ths.~2.10 and 2.30]{bh}. In particular $g^{1/h}$ is concave on the positive orthant \cite[Prop.~2.33]{bh}. Its tangent at $\mathbf 1$ gives $g(v)\le(\mu\cdot v/h)^h$. As before $R$ has capacity one. The strongly log-concave coefficient bound of Gurvits \cite[Th.~3.5(2)]{gurstrong} gives
+Thus $g$ is Lorentzian. The substitution $R(x)=g(y(x))$ in the proof of Theorem~\ref{rounding} preserves this property, and both polynomials are strongly log-concave \citep[Ths.~2.10 and 2.30]{bh}. In particular $g^{1/h}$ is concave on the positive orthant \citep[Prop.~2.33]{bh}. Its tangent at $\mathbf 1$ gives $g(v)\le(\mu\cdot v/h)^h$. As before $R$ has capacity one. The strongly log-concave coefficient bound of \citet[Th.~3.5(2)]{gurstrong} gives
 \[
  \sum_z\lambda_z W_z P(z)=[x_1\cdots x_h]R\ge K,
  \qquad W_z=z!/\mu^z,\quad K=h!/h^h .
@@ -625,93 +716,216 @@ Then $\lambda_z W_z=C\prod_i(a_i/\mu_i)^{z_i}/(z!)^{\alpha-1}$ is proportional t
 \[
  \sum_z\lambda_z W_z M_r(z)=K g((hr_i/\mu_i)_i)\le K .
 \]
-Combining the two estimates proves \eqref{supporting}. Strict convexity of $x^\alpha$ on $[0,\infty)$ and its tangent at each $M_r(z)$ yield
+Combining the two estimates proves \eqref{supporting}. Strict convexity of
+$x^\alpha$ on $[0,\infty)$ and its tangent at each $M_r(z)$ yield
 \[
  Q_\alpha(P)-Q_\alpha(M_r)
  \ge\alpha\sum_z M_r(z)^{\alpha-1}(P(z)-M_r(z))\ge0,
 \]
 with the first inequality strict unless $P=M_r$. In the latter case $\mu_i=hr_i$ and comparing the variances of each count gives
 $\sum_j(p_{ji}-r_i)^2=hr_i(1-r_i)-\operatorname{Var}_P(Z_i)=0$.
-\end{IEEEproof}
+\end{proof}
 
 \begin{corollary}\label{identical}
 For every $h,n\ge1$ and each fixed $0<\alpha\le\infty$, every entropy-maximizing tuple of independent inputs has identical laws. In particular, any tuple with two different laws admits a strict improvement by a common law.
 \end{corollary}
-\begin{IEEEproof}
-For $h=1$ or $n=1$ the claim is immediate. Otherwise apply Corollary~\ref{manymax} through order one, Theorem~\ref{finite} for the remaining finite orders, and Theorem~\ref{mode} at infinity. In the finite-order comparison omit unused symbols and then extend the common law by zeros. A maximizer exists by continuity and compactness.
-\end{IEEEproof}
+\begin{proof}
+For $h=1$ or $n=1$ the claim is immediate. Otherwise apply Corollary~\ref{manymax}
+through order one, Theorem~\ref{finite} for the remaining finite orders, and
+Theorem~\ref{mode} at infinity. In the finite-order comparison omit unused symbols
+and then extend the common law by zeros. A maximizer exists by continuity and
+compactness.
+\end{proof}
 
-This result allows the mean law to change. The counterexample in Theorem~\ref{fixed} shows why this freedom matters. At order two \eqref{supporting} also gives $Q_2(P)-Q_2(M_r)\ge\sum_z(P(z)-M_r(z))^2$ by expanding the square.
+This result allows the mean law to change. The counterexample in
+Theorem~\ref{fixed} shows why this freedom matters. At order two
+\eqref{supporting} also gives $Q_2(P)-Q_2(M_r)\ge\sum_z(P(z)-M_r(z))^2$ by
+expanding the square.
 
 \subsection{A comparison for any number of binary inputs}
-For Bernoulli sums, Madiman, Melbourne and Roberto \cite{mmr} relate R\'enyi entropy to variance. Here we seek a comparison with a binomial law at a fixed number of trials. In Theorem~\ref{finite} the law $r$ depends on the order. For two categories one binomial law simultaneously improves all finite positive orders. The choice of its parameter matters because a fixed-mean comparison can fail above one.
+For Bernoulli sums, \citet*{mmr} relate R\'enyi
+entropy to variance. Here we seek a comparison with a binomial law at a fixed
+number of trials. In Theorem~\ref{finite} the law $r$ depends on the order. For
+two categories one binomial law simultaneously improves all finite positive
+orders. The choice of its parameter matters because a fixed-mean comparison can
+fail above one.
 
 For probability vectors $P,Q$, write $P\succeq Q$ if the sums of the $k$ largest entries of $P$ dominate the corresponding sums for $Q$ at every $k$. Let $B_i(t)=\binom hi t^i(1-t)^{h-i}$.
 
 \begin{theorem}\label{major}
 Let $P$ be the law of the number of successes in $h\ge2$ independent Bernoulli trials. There exists $t\in[0,1]$ such that $P\succeq B(t)$. If the parameters are not all equal, one may choose $t$ so that $H_\alpha(P)<H_\alpha(B(t))$ simultaneously for all finite $\alpha>0$. Moreover, every maximizer at any positive order, including infinity, has identical parameters. At infinity the maximizing parameters are $1/2$ for odd $h$, and $h/[2(h+1)]$ and its complement for even $h$.
 \end{theorem}
-\begin{IEEEproof}
-A binomial law is immediate for identical parameters. Conversely, equality in law to $B(t)$ forces identical parameters by matching the mean and variance. Hence suppose that the parameters differ.
+\begin{proof}
+A binomial law is immediate for identical parameters. Conversely, equality in law
+to $B(t)$ forces identical parameters by matching the mean and variance. Hence
+suppose that the parameters differ.
 
-The sequence $a_i=P_i/\binom hi$ is log-concave with interval support, by Newton's inequalities applied to the generating polynomial, a product of linear factors with nonpositive roots. Deterministic trials are covered by continuity and the support is immediate. Equivalently, $P_i/B_i(t)$ is log-concave for every $0<t<1$, as in the relative log-concavity framework of \cite{yur}. Thus $J=\{j:P_j>B_j(t)\}$ is a nonempty interval. Suppress $t$ in the notation.
+The sequence $a_i=P_i/\binom hi$ is log-concave with interval support, by Newton's inequalities applied to the generating polynomial, a product of linear factors with nonpositive roots. Deterministic trials are covered by continuity and the support is immediate. Equivalently, $P_i/B_i(t)$ is log-concave for every $0<t<1$, as in the relative log-concavity framework of \citet{yur}. Thus $J=\{j:P_j>B_j(t)\}$ is a nonempty interval. Suppress $t$ in the notation.
 
 Let $U$ consist of parameters $t$ for which there are $i<j$ with $P_i<B_i$, $P_j>B_j$ and $B_i>B_j$. Define $V$ by reversing the index order. Both sets are open because all inequalities are strict. They are disjoint. Indeed witnesses of both kinds would place a deficit on either side of $J$, each with binomial mass strictly greater than $\min_{j\in J} B_j$. Log-concavity of the binomial masses precludes a smaller mass between them. The set $U$ contains all sufficiently small $t>0$, since $P_0<1$ and some $P_j>0$ for $j>0$. The set $V$ contains all $t$ sufficiently close to one by reflection. Connectedness yields a parameter in neither set.
 
-At that parameter every surplus position has binomial mass at least as large as every deficit position. Order the entries of $B$ decreasingly, breaking ties in favor of surplus positions. In this ordering all partial sums of $P-B$ are nonnegative. Sorting $P$ can only increase its partial sums. In addition,
+At that parameter every surplus position has binomial mass at least as large as
+every deficit position. Order the entries of $B$ decreasingly, breaking ties in
+favor of surplus positions. In this ordering all partial sums of $P-B$ are
+nonnegative. Sorting $P$ can only increase its partial sums. In addition,
 \[
  \sum_i P_i^2-\sum_i B_i^2
  =2\sum_i B_i(P_i-B_i)+\sum_i(P_i-B_i)^2>0,
 \]
 since the first sum is nonnegative by the ordering. Thus $P$ is not a permutation of $B$. Strict Schur concavity gives the simultaneous strict comparison at all finite positive orders.
 
-At infinity Theorem~\ref{rounding} gives a strict improvement for unequal parameters. This last assertion allows a different choice of the binomial parameter.
+At infinity Theorem~\ref{rounding} gives a strict improvement for unequal
+parameters. This last assertion allows a different choice of the binomial
+parameter.
 
 Finally, for $n=2$ the unique minimizing index of Theorem~\ref{mode} is $s=h+1$. Indeed $D_{h+1}/D_h<1$ and $D_{h+2}/D_{h+1}>1$. For the first comparison use $u_h<h$ and strict increase of $(1+1/j)^j$. For the second, putting $u=\lfloor(h+1)/2\rfloor$, one needs $u\ln(1+1/u)>h\ln(1+1/(h+1))$. Jensen's inequality for $u/(u+x)$ on $0\le x\le1$ gives $u\ln(1+1/u)>2u/(2u+1)\ge h/(h+1)$, whereas the right side is below $h/(h+1)$. The balanced vectors at $s=h+1$ give the stated parameters.
-\end{IEEEproof}
+\end{proof}
 
 \section{Conclusion}
-Two independent draws admit a complete classification. The binary transition is global, whereas three symbols suffice to make uniformity uniquely optimal at every positive order. With more draws the number of modal count vectors controls local behavior at high orders. The four-draw example shows why local analysis alone cannot determine global optimality. Every maximizer has identical input laws at each positive order, and the largest atom admits an exact integer optimization. For $h,n\ge3$ and a finite order above one, which common laws are globally optimal? For a given heterogeneous tuple on three or more symbols, can one common law strictly improve all positive finite orders simultaneously? Throughout, observing counts is equivalent to observing a sum only when the sum identifies the multiset. In particular, the results do not resolve Gu's distinct questions about binary vectors.
+Two independent draws admit a complete classification. The binary transition is
+global, whereas three symbols suffice to make uniformity uniquely optimal at every
+positive order. With more draws the number of modal count vectors controls local
+behavior at high orders. The four-draw example shows why local analysis alone
+cannot determine global optimality. Every maximizer has identical input laws at
+each positive order, and the largest atom admits an exact integer optimization.
+For $h,n\ge3$ and a finite order above one, which common laws are globally
+optimal? For a given heterogeneous tuple on three or more symbols, can one common
+law strictly improve all positive finite orders simultaneously? Throughout,
+observing counts is equivalent to observing a sum only when the sum identifies the
+multiset. In particular, the results do not resolve Gu's distinct questions about
+binary vectors.
 
 \section*{Scope of the formal verification}
-The Lean supplement checks the two-input extremizers and gives an alternative proof for count vectors above order one. At finite orders, \mbox{\itshape Direct.renyiStrict} gives a strict improvement for every heterogeneous tuple. Theorem~\ref{finite} also selects one law for all tuples with the same expected counts. This stronger quantifier is not part of that Lean statement. At infinity, \mbox{\itshape Direct.roundedMaximum} proves Theorem~\ref{rounding}, including its equality criterion. The declarations \mbox{\itshape Direct.allMaximizers}, \mbox{\itshape Direct.globalFormula}, \mbox{\itshape Direct.balancedBest} and \mbox{\itshape Direct.uniqueDenominator} address the optimizer structure in Theorem~\ref{mode} using balanced integer vectors. The formal proof uses contractions of arrays in place of the polynomial theorems cited in Section~\ref{reduction}.
+The Lean supplement checks the two-input extremizers and gives an alternative
+proof for count vectors above order one. At finite orders, \textit{Direct.\allowbreak renyiStrict} gives a strict improvement for every heterogeneous tuple.
+Theorem~\ref{finite} also selects one law for all tuples with the same expected
+counts. This stronger quantifier is not part of that Lean statement. At infinity,
+\textit{Direct.\allowbreak roundedMaximum} proves Theorem~\ref{rounding}, including its
+equality criterion. The declarations \textit{Direct.\allowbreak allMaximizers},
+\textit{Direct.\allowbreak globalFormula}, \textit{Direct.\allowbreak balancedBest} and
+\textit{Direct.\allowbreak uniqueDenominator} address the optimizer structure in
+Theorem~\ref{mode} using balanced integer vectors. The formal proof uses
+contractions of arrays in place of the polynomial theorems cited in
+Section~\ref{reduction}.
 
 \section*{Acknowledgment}
-OpenAI Codex (GPT-6) was used extensively to develop and check mathematical arguments, search the literature, draft and revise the manuscript, prepare references, and write and run the numerical tests and Lean proofs. The verification does not cover the entire manuscript. In particular, the general fixed-mean estimates through order one, the local analysis, the transition asymptotics and the binary majorization argument lie outside its scope.
+OpenAI Codex (GPT-6) was used extensively to develop and check mathematical
+arguments, search the literature, draft and revise the manuscript, prepare
+references, and write and run the numerical tests and Lean proofs. The
+verification does not cover the entire manuscript. In particular, the general
+fixed-mean estimates through order one, the local analysis, the transition
+asymptotics and the binary majorization argument lie outside its scope.
 
+\begingroup\raggedright
 \begin{thebibliography}{99}
-\bibitem{gu} Y. Gu, ``\emph{Zero-error communication over adder MAC},'' 2018, \href{https://arxiv.org/abs/1809.07364}{arXiv:1809.07364}, Secs.~2 and 5.
-\bibitem{cw81} S.-C. Chang and J. K. Wolf,
-``On the $T$-user $M$-frequency noiseless multiple-access channel
-with and without intensity information,''
-\emph{IEEE Trans. Inf. Theory}, vol.~27, no.~1, pp.~41--48, Jan.~1981.
+
+\bibitem[Gu(2018)]{gu}
+Gu, Y., 2018. Zero-error communication over adder MAC.
+\href{https://arxiv.org/abs/1809.07364}{arXiv:1809.07364}, Sections~2 and~5.
+
+\bibitem[Chang and Wolf(1981)]{cw81}
+Chang, S.-C., Wolf, J.~K., 1981. On the $T$-user $M$-frequency
+noiseless multiple-access channel with and without intensity information.
+\emph{IEEE Transactions on Information Theory} 27(1), 41--48.
 \href{https://doi.org/10.1109/TIT.1981.1056304}{doi:10.1109/TIT.1981.1056304}.
 
-\bibitem{ahlswede17} R. Ahlswede,
-``Coding for the multiple-access channel: The combinatorial model,''
-in \emph{Combinatorial Methods and Models}. Springer, 2017,
-ch.~4, pp.~113--232, esp. Sec.~4.3, Thm.~4.11.
+\bibitem[Ahlswede(2017)]{ahlswede17}
+Ahlswede, R., 2017. Coding for the multiple-access channel: The
+combinatorial model. In \emph{Combinatorial Methods and Models}, chapter~4,
+pp.~113--232. Springer. See Section~4.3, Theorem~4.11.
 \href{https://doi.org/10.1007/978-3-319-53139-7_4}{doi:10.1007/978-3-319-53139-7\_4}.
 
-\bibitem{jiang19} Z. Jiang, N. Polyanskii, and I. Vorobyev,
-``On capacities of the two-user union channel with complete feedback,''
-\emph{IEEE Trans. Inf. Theory}, vol.~65, no.~5, pp.~2774--2781, May~2019.
+\bibitem[Jiang et~al.(2019)Jiang, Polyanskii, and Vorobyev]{jiang19}
+Jiang, Z., Polyanskii, N., Vorobyev, I., 2019. On capacities
+of the two-user union channel with complete feedback.
+\emph{IEEE Transactions on Information Theory} 65(5), 2774--2781.
 \href{https://doi.org/10.1109/TIT.2018.2889250}{doi:10.1109/TIT.2018.2889250}.
-\bibitem{hj} E. Hillion and O. Johnson, ``A proof of the Shepp--Olkin entropy concavity conjecture,'' \emph{Bernoulli}, vol.~23, no.~4B, pp.~3638--3649, 2017. \href{https://doi.org/10.3150/16-BEJ860}{doi:10.3150/16-BEJ860}.
-\bibitem{wang} H. Wang, ``The sharp R\'enyi and Tsallis threshold in the Shepp--Olkin concavity problem,'' preprint, 2026, \href{https://arxiv.org/abs/2609.27433}{arXiv:2609.27433}.
-\bibitem{interval} M. Kova\v{c}evi\'c, ``Maximum entropy of sums of independent ternary random variables,'' \emph{Statist. Probab. Lett.}, vol.~238, Art.~110867, 2026. \href{https://doi.org/10.1016/j.spl.2026.110867}{doi:10.1016/j.spl.2026.110867}.
-\bibitem{hoeff} W. Hoeffding, ``On the distribution of the number of successes in independent trials,'' \emph{Ann. Math. Statist.}, vol.~27, pp.~713--721, 1956. \href{https://doi.org/10.1214/aoms/1177728178}{doi:10.1214/aoms/1177728178}.
-\bibitem{yu} Y. Yu, ``Monotonic convergence in an information-theoretic law of small numbers,'' \emph{IEEE Trans. Inf. Theory}, vol.~55, no.~12, pp.~5412--5422, 2009. \href{https://arxiv.org/abs/0810.5203}{arXiv:0810.5203}.
-\bibitem{mateev} P. Mateev, ``On the entropy of the multinomial distribution,'' \emph{Theory Probab. Appl.}, vol.~23, pp.~188--190, 1978. \href{https://doi.org/10.1137/1123020}{doi:10.1137/1123020}.
-\bibitem{shepp} L. A. Shepp and I. Olkin, ``Entropy of the sum of independent Bernoulli random variables and of the multinomial distribution,'' in \emph{Contributions to Probability}. Academic Press, 1981, pp.~201--206.
-\bibitem{fz} A. A. Frolov and V. V. Zyablov, ``On the capacity of a multiple-access vector adder channel,'' \emph{Probl. Inf. Transm.}, vol.~50, no.~2, pp.~133--143, 2014. \href{https://doi.org/10.1134/S0032946014020021}{doi:10.1134/S0032946014020021}.
-\bibitem{frz} A. Frolov, P. Rybin, and V. Zyablov, ``On the capacity of the multiuser vector adder channel,'' 2014, \href{https://arxiv.org/abs/1401.2118}{arXiv:1401.2118}.
-\bibitem{sra} S. Sra, ``A new proof of van der Waerden's inequality, and beyond,'' preprint, 2026. \href{https://hexagonmath.org/pdf/2611.00118v1}{Hexagon 2611.00118v1}.
-\bibitem{gurvits} L. Gurvits, ``Van der Waerden/Schrijver-Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials: One theorem for all,'' \emph{Electron. J. Combin.}, vol.~15, R66, 2008. \href{https://arxiv.org/abs/0711.3496}{arXiv:0711.3496}.
-\bibitem{legall} F. Le Gall, ``Determination of the modes of a multinomial distribution,'' \emph{Statist. Probab. Lett.}, vol.~62, no.~4, pp.~325--333, 2003. \href{https://doi.org/10.1016/S0167-7152(02)00430-3}{doi:10.1016/S0167-7152(02)00430-3}.
-\bibitem{bh} P. Br\"and\'en and J. Huh, ``Lorentzian polynomials,'' \emph{Ann. Math.}, vol.~192, pp.~821--891, 2020. \href{https://arxiv.org/abs/1902.03719}{arXiv:1902.03719}.
-\bibitem{gurstrong} L. Gurvits, ``On multivariate Newton-like inequalities,'' preprint, 2009. \href{https://arxiv.org/abs/0812.3687}{arXiv:0812.3687}.
-\bibitem{mmr} M. Madiman, J. Melbourne, and C. Roberto, ``Bernoulli sums and R\'enyi entropy inequalities,'' preprint, 2024, \href{https://arxiv.org/abs/2103.00896v2}{arXiv:2103.00896v2}.
-\bibitem{yur} Y. Yu, ``Relative log-concavity and a pair of triangle inequalities,'' \emph{Bernoulli}, vol.~16, no.~2, pp.~459--470, 2010. \href{https://doi.org/10.3150/09-BEJ216}{doi:10.3150/09-BEJ216}.
+
+\bibitem[Hillion and Johnson(2017)]{hj}
+Hillion, E., Johnson, O., 2017. A proof of the Shepp--Olkin
+entropy concavity conjecture. \emph{Bernoulli} 23(4B), 3638--3649.
+\href{https://doi.org/10.3150/16-BEJ860}{doi:10.3150/16-BEJ860}.
+
+\bibitem[Wang(2026)]{wang}
+Wang, H., 2026. The sharp R\'enyi and Tsallis threshold in
+the Shepp--Olkin concavity problem. Preprint,
+\href{https://arxiv.org/abs/2609.27433}{arXiv:2609.27433}.
+
+\bibitem[Kova\v{c}evi\'c(2026)]{interval}
+Kova\v{c}evi\'c, M., 2026. Maximum entropy of sums of
+independent ternary random variables.
+\emph{Statistics \& Probability Letters} 238, 110867.
+\href{https://doi.org/10.1016/j.spl.2026.110867}{doi:10.1016/j.spl.2026.110867}.
+
+\bibitem[Hoeffding(1956)]{hoeff}
+Hoeffding, W., 1956. On the distribution of the number of
+successes in independent trials.
+\emph{Annals of Mathematical Statistics} 27, 713--721.
+\href{https://doi.org/10.1214/aoms/1177728178}{doi:10.1214/aoms/1177728178}.
+
+\bibitem[Yu(2009)]{yu}
+Yu, Y., 2009. Monotonic convergence in an information-theoretic
+law of small numbers. \emph{IEEE Transactions on Information Theory}
+55(12), 5412--5422.
+\href{https://arxiv.org/abs/0810.5203}{arXiv:0810.5203}.
+
+\bibitem[Mateev(1978)]{mateev}
+Mateev, P., 1978. On the entropy of the multinomial
+distribution. \emph{Theory of Probability and Its Applications} 23, 188--190.
+\href{https://doi.org/10.1137/1123020}{doi:10.1137/1123020}.
+
+\bibitem[Shepp and Olkin(1981)]{shepp}
+Shepp, L.~A., Olkin, I., 1981. Entropy of the sum of
+independent Bernoulli random variables and of the multinomial distribution.
+In \emph{Contributions to Probability}, pp.~201--206. Academic Press.
+
+\bibitem[Frolov and Zyablov(2014)]{fz}
+Frolov, A.~A., Zyablov, V.~V., 2014. On the capacity of a
+multiple-access vector adder channel.
+\emph{Problems of Information Transmission} 50(2), 133--143.
+\href{https://doi.org/10.1134/S0032946014020021}{doi:10.1134/S0032946014020021}.
+
+\bibitem[Frolov et~al.(2014)Frolov, Rybin, and Zyablov]{frz}
+Frolov, A., Rybin, P., Zyablov, V., 2014. On the capacity of the
+multiuser vector adder channel.
+\href{https://arxiv.org/abs/1401.2118}{arXiv:1401.2118}.
+
+\bibitem[Gurvits(2008)]{gurvits}
+Gurvits, L., 2008. Van der Waerden/Schrijver-Valiant like
+conjectures and stable (aka hyperbolic) homogeneous polynomials:
+One theorem for all. \emph{Electronic Journal of Combinatorics} 15, R66.
+\href{https://arxiv.org/abs/0711.3496}{arXiv:0711.3496}.
+
+\bibitem[Sra(2026)]{sra}
+Sra, S., 2026. A new proof of van der Waerden's inequality,
+and beyond. Preprint,
+\href{https://hexagonmath.org/pdf/2611.00118v1}{Hexagon 2611.00118v1}.
+
+\bibitem[Le Gall(2003)]{legall}
+Le Gall, F., 2003. Determination of the modes of a multinomial
+distribution. \emph{Statistics \& Probability Letters} 62(4), 325--333.
+\href{https://doi.org/10.1016/S0167-7152(02)00430-3}{doi:10.1016/S0167-7152(02)00430-3}.
+
+\bibitem[Br\"and\'en and Huh(2020)]{bh}
+Br\"and\'en, P., Huh, J., 2020. Lorentzian polynomials.
+\emph{Annals of Mathematics} 192, 821--891.
+\href{https://arxiv.org/abs/1902.03719}{arXiv:1902.03719}.
+
+\bibitem[Gurvits(2009)]{gurstrong}
+Gurvits, L., 2009. On multivariate Newton-like inequalities.
+Preprint, \href{https://arxiv.org/abs/0812.3687}{arXiv:0812.3687}.
+
+\bibitem[Madiman et~al.(2024)Madiman, Melbourne, and Roberto]{mmr}
+Madiman, M., Melbourne, J., Roberto, C., 2024. Bernoulli sums and
+R\'enyi entropy inequalities. Preprint,
+\href{https://arxiv.org/abs/2103.00896v2}{arXiv:2103.00896v2}.
+
+\bibitem[Yu(2010)]{yur}
+Yu, Y., 2010. Relative log-concavity and a pair of triangle
+inequalities. \emph{Bernoulli} 16(2), 459--470.
+\href{https://doi.org/10.3150/09-BEJ216}{doi:10.3150/09-BEJ216}.
+
 \end{thebibliography}
+\endgroup
+
 \end{document}
