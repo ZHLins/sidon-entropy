@@ -1,7 +1,7 @@
 # Rényi Entropy of Unordered Samples and Sums on Sidon Sets
 
 **Helin Zhao** · Beijing Starixs Technology Co., Ltd., Beijing, China  
-[zhaohelin@starixs.com](mailto:zhaohelin@starixs.com)
+[zhaohelin@starixs.com](mailto:zhaohelin@starixs.com) · [ORCID iD 0009-0009-9979-1722](https://orcid.org/0009-0009-9979-1722)
 
 [Manuscript (PDF)](paper/Sidon.pdf) · [LaTeX source](paper/Sidon.tex) · [中文导读](Guide_zh.md) · [Lean proofs](lean) · [Numerical checks](numerics)
 
