@@ -1,0 +1,17 @@
+h=2 n=2 optimal weights (1, 2) / 3 max atom 4/9
+h=3 n=3 optimal weights (1, 1, 2) / 4 max atom 3/16
+h=4 n=3 optimal weights (2, 2, 2) / 6 max atom 4/27
+h=4 n=5 optimal weights (1, 1, 1, 1, 2) / 6 max atom 1/27
+h=5 n=5 optimal weights (1, 1, 1, 2, 2) / 7 max atom 480/16807
+h=6 n=4 optimal weights (2, 2, 2, 2) / 8 max atom 45/1024
+h=7 n=3 optimal weights (3, 3, 3) / 9 max atom 70/729
+h=5 n=6 optimal weights (1, 1, 1, 1, 1, 2) / 7 max atom 240/16807
+grid n=3 h=3 denominator=5 tested=1771
+grid n=3 h=4 denominator=4 tested=3060
+grid n=3 h=5 denominator=3 tested=2002
+grid n=3 h=6 denominator=3 tested=5005
+grid n=4 h=3 denominator=4 tested=7770
+grid n=4 h=4 denominator=3 tested=8855
+grid n=5 h=4 denominator=2 tested=3060
+grid n=5 h=3 denominator=3 tested=7770
+PASS 39293 grid tuples up to sender permutation + 500 random tuples. Global equality hits: 2

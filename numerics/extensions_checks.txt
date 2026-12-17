@@ -1,0 +1,12 @@
+beta 3.6598611779191823349434016
+constants for bias, entropy gain, large-order tail: 0.120458854491048 0.0187353063231616 0.154032706791099
+10^-4 and order 1+10^4, max relative error 0.0001115714
+10^-8 and order 1+10^8, max relative error 1.115525e-8
+10^-12 and order 1+10^12, max relative error 1.115525e-12
+10^-16 and order 1+10^16, max relative error 1.115525e-16
+PASS sharp Shannon constant along opposite perturbations
+PASS 48 (n,h) mode ranges and 930 ordered grid laws, exact arithmetic
+4 draws and 5 symbols, order 128 gain (bits) 0.04467414005434994
+PASS exact quadratic coefficients via direct count convolution and interpolation: 63
+PASS joint-decoding capacity at 7 sample/alphabet pairs
+PASS strict binomial majorization on 1956 heterogeneous tuples, exact arithmetic

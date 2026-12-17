@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.aux
+*.out
+*.synctex.gz
+paper/*.log
+*.olean
+.lake/

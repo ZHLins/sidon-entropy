@@ -1,0 +1,22 @@
+beta = 3.659861177919182 (display rounded)
+beta (Decimal) = 3.65986117791918233494340162644409850347371114371
+alpha 3.65986117791918333 a = 0.5000000038092434452
+alpha 3.66 a = 0.5014192328766920127
+alpha 4 a = 0.5651211161326870477
+alpha 8 a = 0.6399186318218797635
+alpha 13 a = 0.6524312919246496379
+alpha 100 a = 0.6650929413739836939
+alpha 10000 a = 0.6666512601365976792
+fixed mean 7.52316e-37 order 1.01 power change -4.46735905e-74
+fixed mean 0.02 order 1.01 power change 1.33657431e-06
+fixed mean 0.02 order 2 power change -1.76420000e-04
+PASS binary infinity and discriminant: 90601 pairs
+PASS curvature endpoints, negative curvature witness, both branches and near contact
+PASS integer sums n=3 denominator=18 pairs=18145 (exchange reduced)
+PASS integer sums n=4 denominator=8 pairs=13695 (exchange reduced)
+PASS integer sums n=5 denominator=5 pairs=8001 (exchange reduced)
+PASS exact conditional decompositions 495
+PASS exact finite Gamma moment bases
+PASS ternary categorical denominator 3, h=2..5, unordered tuples 2992
+PASS 120 additional categorical tuples, seed 517
+PASS global Shannon bound including zero categories on all categorical tuples

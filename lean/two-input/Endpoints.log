@@ -1,0 +1,5 @@
+'Sidon.minEntropy_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.minEntropy_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.minEntropy_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]

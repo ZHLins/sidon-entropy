@@ -1,0 +1,2 @@
+'Binary.biasStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Binary.binaryClassification' depends on axioms: [propext, Classical.choice, Quot.sound]

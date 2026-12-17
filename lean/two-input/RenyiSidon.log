@@ -1,0 +1,4 @@
+'Sidon.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.renyi_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.fullSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
