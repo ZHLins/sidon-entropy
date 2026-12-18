@@ -1,0 +1,8 @@
+'Replay.Lower.shape' does not depend on any axioms
+'Replay.Window.shape' does not depend on any axioms
+'PriceBounds.block_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBounds.join' does not depend on any axioms
+'PriceBounds.ofBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBounds.windowRange1To32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBounds.lowerRange1To32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBounds.reducePrefix' depends on axioms: [propext, Classical.choice, Quot.sound]

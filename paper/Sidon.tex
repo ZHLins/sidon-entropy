@@ -1,11 +1,11 @@
-\documentclass[12pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{article}
 
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\usepackage[nomath]{lmodern}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=1in]{geometry}
-\usepackage{setspace}
+
 \usepackage[numbers,square,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
@@ -31,65 +31,78 @@
 \newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
 \newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
 
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator{\atanh}{atanh}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\uvec}{u}
+\newcommand{\cQ}{\mathcal Q}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{0pt plus .3pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{R\'enyi Entropy of Unordered Samples\\and Sums on Sidon Sets}
+\author{Helin Zhao\thanks{Beijing Starixs Technology Co., Ltd.
+\href{https://orcid.org/0009-0009-9979-1722}{ORCID iD 0009-0009-9979-1722}.}}
+\date{}
 \begin{document}
-
-\begin{titlepage}
-\begin{center}
-\vspace*{0.35cm}
-{\Large\bfseries R\'enyi Entropy of Unordered Samples\\[5pt]
-and Sums on Sidon Sets\par}
-
-\vspace{0.55cm}
-{\renewcommand{\thefootnote}{*}%
-\large Helin Zhao\footnote{Beijing Starixs Technology Co., Ltd.%
-\quad\mbox{\href{https://orcid.org/0009-0009-9979-1722}%
-{ORCID iD 0009-0009-9979-1722}.}\newline
-Email: \href{mailto:zhaohelin@starixs.com}{zhaohelin@starixs.com}.}\par}
-\end{center}
-
-\vspace{0.35cm}
+\maketitle
 \begin{abstract}
-Independent senders each choose a symbol from a finite alphabet. The
-receiver observes how often each symbol occurs. Can different input laws
-yield more entropy than a common law? We prove that at every positive
-R\'enyi order, including infinity, all maximizing tuples use identical laws.
-Through order one the best common law is uniform, and a quantitative
-comparison holds even when the average input law is prescribed. Above one,
-keeping this average can fail. At infinity, rounding the expected counts
-gives an explicit common law that strictly improves every heterogeneous
-tuple. A finite minimization then gives the optimal value and all
-optimizers. With four draws on five symbols, uniform inputs are strictly
-locally optimal at infinity but globally suboptimal.
+Independent senders each draw a symbol from a finite alphabet. A receiver
+observes only how often each symbol occurs. We prove that at every positive
+R\'enyi order, including infinity, all senders must use the same law to
+maximize the entropy of this observation. The law itself can depend on
+the order. For two draws, or equivalently for sums of two elements of a Sidon set, we
+classify all maximizers. Only the binary alphabet admits a change of
+optimizer.
 
-For two draws the count vector is equivalent to the sum on a Sidon set. We
-classify the maximizers at all orders. With at least three symbols the
-uniform law is uniquely optimal at every positive order. On two symbols, two
-biased maximizers emerge above a critical order of approximately 3.65986. We
-also obtain a sharp Shannon stability bound for two draws and the sum
-capacity of the noiseless vector adder with joint decoding for any number of
-senders.
+For any number of draws the uniform law is uniquely optimal at positive orders through
+order one and in neighborhoods of orders two and three whose widths
+are independent of alphabet size. At infinity we reduce the problem
+to two adjacent integer candidates. For fixed dimensions we determine
+the first correction to the optimal law at large finite orders. When
+the sample size and alphabet size grow proportionally, we obtain the
+limiting entropy per symbol for every sequence of orders tending to
+infinity. If the ratio of the two sizes tends to one, uniform sampling
+loses about \(0.0861\) bits per symbol.
 \end{abstract}
 
-\medskip
-\noindent\textbf{Keywords:} R\'enyi entropy; Sidon sets; multinomial
-distributions; multiple-access channels.
-\end{titlepage}
-
-\pagenumbering{arabic}
-\doublespacing
+\noindent\textbf{Keywords}\quad R\'enyi entropy, Sidon sets, multinomial
+distributions, multiple-access channels.
 
 \section{Introduction}
-Suppose $h$ senders independently choose one of $n$ symbols. A receiver sees the
-number of occurrences of each symbol but cannot tell who sent what. If the senders
-want to maximize the entropy of this observation, could they gain by adopting
-different laws?
+Suppose \(h\) independent senders each choose one of \(n\) symbols.
+The receiver learns how often each symbol occurred but loses the
+order of the draws. A sender might try to make some counts less
+predictable by favoring a symbol that the others rarely use. Can the
+senders gain entropy this way?
 
-For each fixed positive R\'enyi order the answer is no. Any tuple containing two distinct laws admits a strictly better common law (Corollary~\ref{identical}). The choice of common law matters. With four draws on five symbols, the most likely count vector under uniform inputs has probability $24/625$. If all four senders use $(2,1,1,1,1)/6$, this probability falls to $1/27$, the smallest attainable value. Uniform inputs are nevertheless a strict local maximum of min-entropy.
+\paragraph{The common-law principle.}
+At any fixed positive R\'enyi order, including infinity, every tuple
+containing two different input laws admits a strictly better tuple of
+identical laws (Corollary~\ref{identical}). Thus the optimization over
+\(h\) probability vectors reduces to one probability vector. This
+conclusion holds for every finite alphabet and every sample size.
 
-With two senders the observation is an unordered pair. Uniform inputs give
-probability $1/n^2$ to each repeated symbol and $2/n^2$ to each pair of distinct
-symbols. This case admits a complete solution and connects the count problem to
-addition on Sidon sets.
+\paragraph{When does uniform sampling lose?}
+Under the uniform law, a count vector has probability proportional to
+the number of orderings it admits. Balanced counts have the most
+orderings. At high orders these peaks dominate the entropy. Changing
+the common law can lower the tallest peak, even when every small
+change makes it taller.
+
+This distinction persists as the alphabet grows. With \(n-1\) draws on
+\(n\) symbols, uniform sampling is a strict local maximum of min-entropy.
+Yet its loss relative to the global maximum grows linearly in \(n\).
+Theorems~\ref{mode} and~\ref{thm:growth} explain the optimal bias
+and quantify the loss by locating a single integer denominator.
+
+\paragraph{Two draws and Sidon sets.}
+For two draws, each repeated symbol has probability \(1/n^2\) under
+uniform sampling, while a pair of distinct symbols has probability
+\(2/n^2\). These masses also describe sums on Sidon sets.
 
 Let $A=\{a_1,\dots,a_n\}$ be a finite nonempty subset of an abelian group. We use the Sidon convention of \citep[Def.~2.1]{gu}. Equality of two sums of two terms implies equality of the corresponding multisets, with repetitions allowed. For independent $X,Y$ on $A$ with respective laws $p,q$, the sum $S=X+Y$ therefore has masses
 \begin{equation}\label{masses}
@@ -99,10 +112,16 @@ Write $H$ for Shannon entropy in bits. For a law $r$ and $0<\alpha<\infty$ other
 \[
  H_\alpha(r)=\frac{\log\sum_i r_i^\alpha}{1-\alpha}.
 \]
-Logs are binary unless denoted by $\ln$. We use $H_1=H$, $H_0=\log|\operatorname{supp}r|$ and $H_\infty=-\log\max_i r_i$. Denote the uniform law on $A$ by $\Un$.
+Logs are binary unless denoted by $\ln$. We use $H_1=H$, $H_0=\log|\operatorname{supp}r|$ and $H_\infty=-\log\max_i r_i$. Write $\Un$ for the uniform law, the only choice if $n=1$.
 
 \subsection{Relation to the union channel}
-The two-user union channel outputs the set of transmitted symbols. Its singleton $\{i\}$ corresponds to $2a_i$, and $\{i,j\}$ with $i\ne j$ to $a_i+a_j$. This bijection preserves every entropy above. The Shannon maximum is the classical sum capacity without feedback of this deterministic channel \citep{cw81,ahlswede17,jiang19}. The optimization in \citep[Sec.~4.3, Th.~4.11]{ahlswede17} is over all product input distributions. The average capacity recalled in \citep{jiang19} is $1-(n-1)/(2n\log n)$ for $n\ge2$. Multiplying by $2\log n$ gives the maximum output entropy in bits.
+The two-user union channel outputs the set of transmitted symbols.
+Its singletons and doubletons correspond bijectively to Sidon sums.
+The Shannon maximum is the classical sum capacity without feedback
+\citep{cw81,ahlswede17,jiang19}. The optimization in
+\citep[Sec.~4.3, Th.~4.11]{ahlswede17} allows all product input laws.
+In the normalization of \citep{jiang19}, multiplying the average
+capacity by \(2\log n\) gives \(2\log n-1+1/n\) bits for \(n\ge2\).
 
 \citet[Conj.~5.8]{gu} records the same Shannon assertion in Sidon terminology, attributing it to Ganesh Ajjanagadde. Section~\ref{shannon} gives a direct proof with a sharp deficit bound. For R\'enyi orders from zero through $1.29856\ldots$, Gu's Proposition~5.9 proves uniform optimality under the additional restriction $p=q$. Proposition~5.10 exhibits failure even with $p=q$ on two symbols above the unique root $\beta\in(3,4)$ of
 \begin{equation}\label{beta}
@@ -114,15 +133,10 @@ by the same power sum. \citet[Th.~1.1]{wang} shows that joint concavity in
 Bernoulli parameters fails at every order above one. A loss of joint concavity
 alone does not determine the global maximizers.
 
-\subsection{Main results}
-For two draws on two symbols, biasing the inputs can reduce the largest output
-mass. With three symbols, each symbol appears in two off-diagonal pairs. Their
-combined mass will rule out improvement at every order. The following result
-describes the transition, including all equality cases.
-
+\subsection{The Sidon classification}
 \begin{theorem}\label{main}
-For independent inputs on a finite Sidon set the maximizing pairs of laws are as follows.
-\begin{enumerate}
+For two independent draws on a Sidon set of size $n\ge2$, the maximizers are as follows.
+\begin{enumerate}\setlength{\itemsep}{1pt}
 \item At order zero both laws must have full support, and this suffices.
 \item For $n\ge3$ and every $0<\alpha\le\infty$, the unique maximizing pair is $(\Un,\Un)$.
 \item For $n=2$ the same uniqueness holds for $0<\alpha\le\beta$. If $\beta<\alpha<\infty$, both senders must use the same law with larger atom
@@ -130,9 +144,8 @@ For independent inputs on a finite Sidon set the maximizing pairs of laws are as
  a_\alpha=\frac{e^{2w}}{1+e^{2w}},\qquad
  \frac{\sinh((2\alpha-1)w)}{\sinh w}=2^{\alpha-1},\quad w>0.
 \]
-There is a unique positive solution. Either symbol may be the larger atom. At order infinity replace $a_\alpha$ by $2/3$.
+The root is unique. Either symbol may carry the larger mass, which is \(2/3\) at infinity.
 \end{enumerate}
-For $n=1$ the only law is uniform.
 \end{theorem}
 
 When the optimum is uniform, its value for finite $\alpha\ne1$ is
@@ -144,27 +157,43 @@ At one the value is $2\log n-1+1/n$. At infinity it is $2\log n-1$ for $n\ge3$. 
 Achieving all $n(n+1)/2$ possible outputs requires every diagonal mass to be
 positive. Conversely, full support gives every output. This proves the order-zero
 claim.
+\subsection{How the comparisons work}
+There are two distinct ways to average probabilities. One can balance
+two \emph{symbols} within each law, or replace two \emph{senders'} laws
+by their mean. They answer different questions.
 
-Sections~\ref{shannon}--\ref{triple} prove the two-input theorem.
-Section~\ref{binary} also determines the onset of binary bias and the resulting
-entropy gain. In Section~\ref{many} we turn to $h$ independent inputs, observing
-their count vector. For orders through one, prescribing the average input
-distribution makes identical inputs optimal. This yields an exact capacity formula
-with joint decoding. Section~\ref{high} shows that at high orders uniform inputs
-can be strictly locally optimal even when a biased law performs better.
-Section~\ref{reduction} determines all maximizers at infinity. It also proves that
-every maximizer has identical input laws at each finite order above one. We use
-stable and Lorentzian polynomials to select the comparison law. For binary
-samples, a single binomial law suffices simultaneously at all finite positive
-orders.
+Sections~\ref{shannon}--\ref{triple} settle the two-draw problem.
+A random swap measures the Shannon loss exactly. To handle other
+orders, we show that uniform optimality on a small alphabet lifts to
+every larger alphabet. Two symbols suffice up to \(\beta\).
+Beyond \(\beta\) we need three, because an off-diagonal pair then
+shares each of its symbols with another pair.
 
-Two different comparisons underlie the general result. Through order one we
-average pairs of input laws while preserving their mean. Above one this operation
-can decrease entropy even for two coins. We instead construct a polynomial whose
-coefficients weight the count vectors. At finite orders the weights have full
-support on the active alphabet. At infinity only coordinatewise roundings of the
-mean counts are needed. This localization gives the equality cases directly, since
-strictness at finite orders alone need not survive a limit.
+For general \(h\), replacing two senders' laws by their mean gives a
+quantitative comparison through order one (Section~\ref{many}).
+Above one even two coins can defeat this comparison. The decisive
+freedom is to change the common law while keeping track of the
+original expected counts. Section~\ref{reduction} constructs weights
+on count vectors with those expectations. At infinity the weights
+are supported on the nearest integer roundings. At a finite order
+they are chosen to give a supporting hyperplane for the power sum.
+The two choices lead to the same conclusion about identical inputs.
+
+\paragraph{Three questions about uniformity.}
+The second variation at the uniform tuple gives a local criterion
+(Section~\ref{high}). Conditioning on the counts outside a pair of
+symbols gives a global one near orders two and three
+(Section~\ref{sec:finite}). For high orders we take two limits.
+Section~\ref{sec:large} fixes the dimensions and identifies the
+first correction to the optimal law. Section~\ref{sec:growth}
+lets both dimensions grow and determines the entropy per symbol.
+The latter limit imposes no rate condition on the growth of the order.
+
+Appendix~\ref{app:two} gives the low-dimensional arguments and a
+binomial estimate. Appendix~\ref{sec:cross} studies a specific change
+of optimizer, including its computer-assisted proof.
+Appendix~\ref{app:verification} separates the analytic arguments
+from the computational checks.
 
 \section{Sharp stability of the Shannon maximum}\label{shannon}
 Set $m=(p+q)/2$, $\delta=(p-q)/2$. Independently toss a fair coin to keep or reverse the order of $(X,Y)$, obtaining $(U,V)$. Both marginals are $m$. Conditional on the sum, there is one order on the diagonal and two equally likely orders off the diagonal. The diagonal probability is $p\cdot q$. Thus
@@ -197,9 +226,14 @@ By Pinsker's inequality, $H(\Un)-H(m)\ge\|m-\Un\|_1^2/(2\ln 2)$. For a zero-sum 
 The coefficient exceeds one. Apply \eqref{deficit} and the parallelogram identity. To see sharpness, take a nonzero zero-sum vector $v$ and $p=\Un+sv$, $q=\Un-sv$ for small $s$. The swapped law is $\Un\otimes\Un-s^2v\otimes v$, with uniform marginals. Its relative entropy from $\Un\otimes\Un$ is $O(s^4)$ by Taylor expansion at a positive law. Hence the deficit is $s^2\|v\|_2^2+O(s^4)$, while the sum of squared distances is $2s^2\|v\|_2^2$.
 \end{proof}
 
-Independence is essential. On $\{0,1\}$ a joint law placing mass $1/3$ on each of $(0,0)$, $(0,1)$, and $(1,1)$ has sum entropy $\log 3>3/2$. The Sidon hypothesis matters as well. On $\{0,1,2\}\subset\Z$ uniform inputs give masses $(1,2,3,2,1)/9$. Replacing one input by the uniform law on the endpoints gives $(1,1,2,1,1)/6$ and increases entropy. This arithmetic progression belongs to the interval problem studied by \citet{interval}.
+\section{The binary obstruction and the lifting argument}\label{binary}
+The two-symbol problem has only three output masses. The middle mass
+is the probability of a disagreement. If it is at least one half,
+the fair triple gives the comparison. Below one half we keep it fixed
+and move the two outer masses closer together until identical inputs
+realize the resulting triple.
 
-\section{The exceptional binary alphabet}\label{binary}
+\subsection{Balancing the outer masses}
 For two independent Bernoulli inputs with parameters $s,t$ the three output probabilities are
 \[
  x=(1-s)(1-t),\quad y=s(1-t)+t(1-s),\quad z=st .
@@ -215,52 +249,20 @@ Write the common law as $(a,b)$ with $a>b>0$, $a+b=1$, and put $w=\frac12\ln(a/b
 \end{equation}
 The function $2u-1-2^{u-1}$ is strictly concave with roots $1,\beta$. If $0<\alpha<1$, the ratio in \eqref{der} is either nonpositive or strictly below $2\alpha-1<2^{\alpha-1}$. If $1<\alpha\le\beta$, it exceeds $2\alpha-1\ge2^{\alpha-1}$. Both comparisons follow from strict increase of $\sinh x/x$ for $x>0$. In either case entropy decreases as $a$ increases from $1/2$.
 
-For $\alpha>\beta$ the ratio increases strictly from $2\alpha-1$ to infinity. Indeed $x\coth x$ is strictly increasing on $(0,\infty)$, since $\sinh(2x)>2x$. Logarithmic differentiation proves the assertion. The power sum therefore has a unique interior minimum on $1/2<a<1$. Continuity covers the degenerate endpoint. At order infinity, $y\ge1/2$ cannot be optimal since identical inputs with $a=2/3$ give a peak of $4/9$. For $y<1/2$ the same balancing of $x,z$ cannot increase the largest mass. On the diagonal $\max(a^2,2a(1-a))$ is uniquely minimized for $a\ge1/2$ at $a=2/3$. There $y=4/9$, and any further imbalance between the endpoints at this $y$ would put the larger endpoint above $4/9$. This proves the binary classification.
+For $\alpha>\beta$ the ratio increases strictly from $2\alpha-1$ to infinity. Indeed $x\coth x$ is strictly increasing on $(0,\infty)$, since $\sinh(2x)>2x$. Logarithmic differentiation proves the assertion. The power sum therefore has a unique interior minimum on $1/2<a<1$. Continuity covers the degenerate endpoint.
 
-\subsection{How the bias changes}
-In fact $a_\alpha$ increases strictly from $1/2$ to $2/3$ on $(\beta,\infty)$. For fixed $w>0$ consider
-\[
- L_w(t)=\ln\frac{\sinh((2t+1)w)}{\sinh w}-t\ln 2,\qquad t\ge0.
-\]
-This strictly concave function vanishes at zero. At a positive zero it must therefore cross downwards. For fixed $t>0$ it increases strictly with $w$ by the argument following \eqref{der}. Hence the positive root in $w$ increases with $t=\alpha-1$. At $w_*=(\ln 2)/2$, the ratio of hyperbolic sines equals $2^t(2-2^{-2t})>2^t$, so the root stays below $w_*$. Its lower limit is zero by continuity and the strict inequality in \eqref{der} at $\beta$ for $w>0$. Its upper limit is $w_*$ since $L_w(t)/t\to 2w-\ln2<0$ for each $0<w<w_*$.
+At order infinity, $y\ge1/2$ cannot be optimal since identical inputs with $a=2/3$ give a peak of $4/9$. For $y<1/2$ the same balancing of $x,z$ cannot increase the largest mass. On the diagonal $\max(a^2,2a(1-a))$ is uniquely minimized for $a\ge1/2$ at $a=2/3$. There $y=4/9$, and any further imbalance between the endpoints at this $y$ would put the larger endpoint above $4/9$. This proves the binary classification.
 
-\begin{proposition}\label{onset}
-Put $b_0=2\beta-1$, $A_0=b_0\ln2-2$ and $B_0=b_0(b_0^2-1)/6$. Let $G_\alpha$ be the gain in bits of the optimal binary output over fair inputs. For $\epsilon=\alpha-\beta\downarrow0$,
-\begin{align}
- a_\alpha-\tfrac12&=\tfrac12\sqrt{A_0/B_0}\,\epsilon^{1/2}
-       +O(\epsilon^{3/2}),\label{sqrt}\\
- G_\alpha&=\frac{A_0^2}{4B_0(\beta-1)\ln2}\,\epsilon^2+O(\epsilon^3).
- \label{gain}
-\end{align}
-As $\alpha\to\infty$,
-\begin{equation}\label{tail}
- \tfrac23-a_\alpha=\frac{2\ln2}{9(\alpha-1)}+O((\alpha-1)^{-2}).
-\end{equation}
-\end{proposition}
-\begin{proof}
-The right side of \eqref{der} is analytic in $(\epsilon,w^2)$ near zero after
-removing the singularity. Its expansion is
-\[
- -A_0\epsilon+B_0 w^2+O((|\epsilon|+w^2)^2).
-\]
-Both coefficients $A_0,B_0$ are positive. The implicit function theorem gives $w_\alpha^2=(A_0/B_0)\epsilon+O(\epsilon^2)$ at the optimum. Since $a=(1+\tanh w)/2$, this gives \eqref{sqrt}. To compute the gain, multiply \eqref{der} by $2\alpha(a-b)(ab)^{\alpha-1}\,da/dw$ and integrate from zero to $w_\alpha$. The multiplier is $\beta\,4^{1-\beta} w[1+O(\epsilon+w^2)]$. It follows that
-\[
- T(1/2)-T(a_\alpha)
- =\beta\,4^{1-\beta}\frac{A_0^2}{4B_0}\epsilon^2+O(\epsilon^3).
-\]
-At $\beta$ the fair power sum is $4^{-\beta}(2+2^\beta)=\beta4^{1-\beta}$. Taking the log ratio proves \eqref{gain}.
-
-For the other limit put $t=\alpha-1$ and $w=w_\alpha$. The root equation becomes
-\[
- 2t(w_*-w)=\ln(1-e^{-2(2t+1)w})-\ln(1-e^{-2w}).
-\]
-As $w\to w_*$ the right side tends to $\ln 2$. Hence $w_*-w=O(1/t)$, and substitution gives $\ln2+O(1/t)$ on the right. Since $da/dw=4/9$ at $w_*$, \eqref{tail} follows.
-\end{proof}
+The larger atom increases continuously from \(1/2\) to \(2/3\).
+The bias first grows like \(\sqrt{\alpha-\beta}\), while the entropy
+gain is quadratic in \(\alpha-\beta\). Appendix~\ref{app:two} gives the
+coefficients. For the classification on larger alphabets we need only
+the location of the threshold.
 
 \subsection{Lifting a uniform maximum}
-\begin{lemma}\label{lift}
+\begin{proposition}\label{lift}
 At any fixed finite positive order, if two uniform inputs uniquely maximize the entropy for an alphabet of size $b\ge2$ with distinct unordered sums, they do so for every Sidon alphabet of size $n\ge b$.
-\end{lemma}
+\end{proposition}
 \begin{proof}
 Choose $b$ indices $J$ and replace the probabilities of each law on $J$ by their average there. The output masses omitting $J$ stay fixed. For every outside index $\ell$, the $b$ masses $p_iq_\ell+p_\ell q_i$ for $i\in J$ are averaged. The internal masses have total $W=p(J)q(J)$. When $W>0$ their conditional distribution is the $b$-symbol problem on the two restricted, normalized laws. Its entropy strictly improves unless both were uniform. This comparison applies to the full power sum by the common factor $W^\alpha$, and to Shannon entropy by conditioning on the group of masses. When $W=0$ there is no internal contribution.
 
@@ -269,7 +271,7 @@ A maximum exists by compactness. At a maximum choose one index of positive $p$ m
 Taking $b=2$ finishes all finite positive orders through $\beta$. Notice that this averaging mixes \emph{symbols within each law}. Averaging the two senders' laws with each other is a different operation, considered in Section~\ref{many}.
 
 \section{Why three symbols change the answer}\label{triple}
-For $\alpha>\beta$, the binary averaging step can decrease entropy. We instead balance three symbols at once. By Lemma~\ref{lift} we need only deal with $n=3$. We prove the required inequality on the overlapping range $3\le\alpha<\infty$, which includes every finite $\alpha>\beta$.
+For $\alpha>\beta$, the binary averaging step can decrease entropy. We instead balance three symbols at once. By Proposition~\ref{lift} we need only deal with $n=3$. We prove the required inequality on the overlapping range $3\le\alpha<\infty$, which includes every finite $\alpha>\beta$.
 
 \subsection{A one-dimensional lower envelope}
 Put $u_i=3p_i$, $v_i=3q_i$, $x_i=(u_i+v_i)/2$, $t_i=u_iv_i$, so $\sum_i x_i=3$ and $0\le t_i\le x_i^2$. Writing $C_{ij}=u_iv_j+u_jv_i$ for $j\ne i$ gives
@@ -286,7 +288,7 @@ Thus $\tfrac12\sum_{j\ne i}C_{ij}^\alpha\ge(3x_i-t_i)^\alpha$. By convexity, cou
  2(3x/2)^\alpha,&3/2\le x\le3.
  \end{cases}\nonumber
 \end{align}
-For the second inequality we relax the constraints on the three $t_i$ separately. With $x$ fixed, $t^\alpha+(3x-t)^\alpha$ on $[0,x^2]$ has its minimum at $t=\min(x^2,3x/2)$, uniquely. The two pieces have the same value and derivative at $3/2$. Uniformity follows if the graph lies strictly above its tangent at $1$ everywhere else. Global convexity can actually fail. For example, at $t=99$ and $z=9/10$ the right side of \eqref{curv} below is negative.
+For the second inequality we relax the constraints on the three $t_i$ separately. With $x$ fixed, $t^\alpha+(3x-t)^\alpha$ on $[0,x^2]$ has its minimum at $t=\min(x^2,3x/2)$, uniquely. The two pieces have the same value and derivative at $3/2$. Uniformity follows if the graph lies strictly above its tangent at $1$ everywhere else. This argument needs only one supporting line, even if the graph loses convexity elsewhere.
 
 \begin{lemma}\label{support}
 For $\alpha\ge3$ and $0\le x\le3$,
@@ -295,46 +297,13 @@ For $\alpha\ge3$ and $0\le x\le3$,
 \]
 with equality only at one.
 \end{lemma}
-\begin{proof}
-Put $t=\alpha-1$. For $0<x<3/2$ put $z=x/(3-x)\in(0,1)$. Differentiating the first branch gives
-\begin{equation}\label{curv}
- \frac{f_\alpha''(x)}{\alpha [x(3-x)]^t}
-    =2(2t+1)z^t+t(1-z)^2/z-2.
-\end{equation}
-Here $x^2/[x(3-x)]=z$ and $(3-2x)^2/[x(3-x)]=(1-z)^2/z$. First suppose $2\le t\le12$. Write $s=-\sqrt t\ln z$. Since $2\sinh(v/2)\ge v$ for $v\ge0$, the sum of the first two terms is at least
-\[
-              2(2t+1)e^{-s\sqrt t}+s^2.
-\]
-For fixed $s$ the natural logarithm of the first summand is strictly concave in $r=\sqrt t$, since its second derivative is $4(1-2r^2)/(2r^2+1)^2<0$. Thus, holding $s$ fixed, we only need the two endpoint estimates. They hold for every $s\ge0$. Write $w=s\sqrt t$ at each endpoint.
+The proof in Appendix~\ref{app:tangent} uses curvature for
+\(3\le\alpha\le13\). At higher orders the relevant comparison is
+with the single tangent at the mean. The curved term can change
+convexity once to the right of that mean, leaving only an endpoint
+value and a slope to check.
 
-For $t=2$ the tangent to $e^{-w}$ at $2$ gives
-\[
- 10e^{-w}+w^2/2\ge c(3-w)+w^2/2\ge3c-c^2/2>2,\qquad c=10/e^2.
-\]
-For $t=12$ the tangent at $4$ gives
-\[
- 50e^{-w}+w^2/12\ge d(5-w)+w^2/12\ge5d-3d^2>2,\qquad d=50/e^4 .
-\]
-Indeed $1<c<2$ and $2/3<d<1$, for instance from $8/3<e<11/4$. This proves strict convexity on the first branch. The second is strictly convex and the join is differentiable.
-
-For $\alpha\ge13$ let $g(x)=[x(3-x)/2]^\alpha$ on $[0,3/2]$. The sign of $g''$ in the interior is the sign of
-\[
- (\alpha-1)(3-2x)^2-2x(3-x).
-\]
-This decreases strictly from positive to negative and is positive at $1$. Hence $g$ is above its tangent at $1$ on $[0,1]$. To the right the difference from the tangent first increases and can then only decrease, so its minimum on $[1,3/2]$ is at an endpoint. At $3/2$ the required inequality is
-\[
-                    (9/8)^\alpha\ge1+\alpha/4 .
-\]
-It holds strictly at $13$ since $4\cdot9^{13}>17\cdot8^{13}$, and the secant slope $((9/8)^\alpha-1)/\alpha$ increases with $\alpha$. Adding the strictly convex term $x^{2\alpha}$ to $2^\alpha g(x)$ makes the supporting inequality strict away from one on the first branch.
-
-To extend beyond $3/2$ we also need the slope there. We have
-$f_\alpha'(3/2)=2\alpha(3/2)^{2\alpha-1}$ and $f_\alpha'(1)=\alpha(2+2^{\alpha-1})$.
-After division by $\alpha 2^{\alpha-1}$ the former is $(8/3)(9/8)^\alpha$ and the latter is $1+2^{2-\alpha}$. The first exceeds $8/3$ whereas the second is at most $1+2^{-11}$. Convexity of the second branch completes the proof.
-\end{proof}
-
-
-
-Summing the tangent inequalities in \eqref{jens} gives $3f_\alpha(1)=3+3\cdot2^\alpha$ as a lower bound, attained by uniform inputs. Equality forces every $x_i=1$ and then every $t_i=1$, so $u_i=v_i=1$. Lemma~\ref{lift} with $b=3$ proves the finite-order result.
+Summing the tangent inequalities in \eqref{jens} gives $3f_\alpha(1)=3+3\cdot2^\alpha$ as a lower bound, attained by uniform inputs. Equality forces every $x_i=1$ and then every $t_i=1$, so $u_i=v_i=1$. Proposition~\ref{lift} with $b=3$ proves the finite-order result.
 
 \subsection{The min-entropy endpoint}
 Now let $n\ge3$, redefine $u_i=np_i$, $v_i=nq_i$, and use $x_i,t_i$ as before. Suppose every scaled mass in \eqref{masses}, after multiplication by $n^2$, is at most $2$. Then $t_i\le2$ and summing the off-diagonal masses at $i$ gives
@@ -344,6 +313,11 @@ Now let $n\ge3$, redefine $u_i=np_i$, $v_i=nq_i$, and use $x_i,t_i$ as before. S
 Hence $(x_i-1)(x_i-(n-1))\ge0$. The branch $x_i\ge n-1$ would imply $t_i\ge(n-1)^2>2$. Thus all $x_i\le1$ and, by their sum, all equal one. The bounds force every $t_i=1$, proving uniqueness at infinity and completing Theorem~\ref{main}.
 
 \section{More senders with a prescribed mean law}\label{many}
+For two draws a set of observed symbols determines the counts. With
+more draws the same set can conceal different multiplicities. We keep
+the counts and ask how much entropy is lost when senders with a given
+average law choose different distributions.
+
 Let $h\ge2$. Draw $h$ independent symbols on $A$ with laws $p_1,\ldots,p_h$, and let $m$ be their average. Write $Z$ for the vector of symbol counts, $P$ for its law and $M=\Mult(h,m)$ for the count law of identical independent draws. For comparisons at fixed $m$ we omit its zero coordinates. The sum of the symbols is a function of $Z$. If $A$ is a $B_h$ set, meaning that the sum determines the multiset of all $h$ draws, their entropies agree at every order.
 
 For $h=2$, \eqref{deficit} already compares the output to that of identical draws with the same average law. For general $h$ put
@@ -365,6 +339,14 @@ At one, writing $D$ for relative entropy in bits,
 \end{equation}
 For every $\alpha>1$, including infinity, the entropy comparison fails in general, already for two binary draws.
 \end{theorem}
+
+To see why the mean is the right comparison here, consider the
+tangent of the power sum at the multinomial law. Its coefficients
+are inverse powers of the multinomial masses. Averaging a pair of
+senders changes the expected value of these coefficients by a
+quadratic form. The factorials in the count probabilities give that
+form a positive diagonal term, which measures the loss due to
+unequal laws.
 
 For two categories the counts are determined by the number of successes. In this
 case the qualitative comparison below one also follows by permuting the parameters
@@ -458,7 +440,6 @@ Since $Y\ge1/(h-1)$ and $y-\ln(1+y)$ is increasing for $y\ge0$, we get
 The bound $\lambda_h\ge1/2$ follows by integrating $t/(1+t)$ from zero to $1/(h-1)$ and bounding the denominator by $h/(h-1)$. Jensen's inequality for $F_h(x)+\lambda_h x^2/2$, extended continuously to the endpoints, now gives \eqref{global} together with \eqref{quant}. At $h=2$ this recovers \eqref{stab}.
 \end{proof}
 
-
 \subsection{Sum capacity with joint decoding}
 For $h$ senders the union of the symbols may no longer determine their multiplicities. The noiseless vector adder retains the counts. Sender $j$ chooses a unit coordinate vector, and the receiver sees their sum $Z$. This is the coordinated model of \citet{fz} and \citet[Sec.~II]{frz}, with independent messages and joint decoding. The distinction from a sum of individual mutual informations matters here.
 
@@ -485,7 +466,6 @@ on $n\ge2$ symbols. A divisibility test settles local optimality at high orders.
 We compare this local criterion with the exact global solution at infinity in
 Section~\ref{reduction}.
 
-
 Let $M_*=\Mult(h,\Un)$ as before. For finite $\alpha>1$ define
 \[
  \nu_\alpha(z)=\frac{M_*(z)^\alpha}{Q_\alpha(M_*)},\qquad
@@ -497,7 +477,11 @@ The covariance on the zero-sum subspace is $L_\alpha$ times the identity by perm
 If $\alpha L_\alpha>h/n$, the uniform tuple is a strict local maximum of $H_\alpha(P)$. If $\alpha L_\alpha<h/n$, it is a saddle point. For all sufficiently large finite orders and at infinity the tuple is a strict local maximum when $r>0$, and a saddle point when $r=0$. For every fixed $(n,h)$, it is also the unique global maximum throughout some interval $1\le\alpha<1+\eta_{n,h}$ with $\eta_{n,h}>0$.
 \end{theorem}
 \begin{proof}
-First $L_\alpha<h/n$. Condition on all counts except $Z_1,Z_2$, leaving a total of $l$ draws in these two cells. The conditional weights are proportional to $\binom{l}{j}^{\alpha}$ for $Z_1=j$. Relative to a fair binomial law the extra weight $\binom{l}{j}^{\alpha-1}$ decreases as $|2j-l|$ increases. Its covariance with $(2j-l)^2$ is nonpositive, strictly negative for $l\ge2$, by taking two independent copies and multiplying their differences. Thus $\E_{\nu_\alpha}(Z_1-Z_2)^2<\E_{\nu_\alpha}l=2h/n$, proving the claim.
+\emph{Separating the directions.}
+Moving all senders together changes their mean. Moving them in
+opposite directions can leave it fixed. Symmetry separates these
+directions, and only the first can change the sign of the entropy
+variation. To see this, we first show $L_\alpha<h/n$. Condition on all counts except $Z_1,Z_2$, leaving a total of $l$ draws in these two cells. The conditional weights are proportional to $\binom{l}{j}^{\alpha}$ for $Z_1=j$. Relative to a fair binomial law the extra weight $\binom{l}{j}^{\alpha-1}$ decreases as $|2j-l|$ increases. Its covariance with $(2j-l)^2$ is nonpositive, strictly negative for $l\ge2$, by taking two independent copies and multiplying their differences. Thus $\E_{\nu_\alpha}(Z_1-Z_2)^2<\E_{\nu_\alpha}l=2h/n$, proving the claim.
 
 Write $p_j=\Un+d_j$, where each $d_j$ sums to zero. Put $v=h^{-1}\sum_j d_j$, $B=\sum_j\|d_j-v\|_2^2$ and $s^2=\sum_j\|d_j\|_2^2$. Conditional on $Z=z$ under uniform inputs, the ordered sample is a uniform permutation of the multiset. Expanding the likelihood ratio $\prod_j(1+n d_{j,X_j})$ and averaging over these permutations gives
 \begin{align}
@@ -516,7 +500,7 @@ The error is uniform in the finitely many $z$. Taking expectations uses $\E_{\nu
 \end{equation}
 The $B$ coefficient is positive. The two strict tests follow because entropy decreases in the power sum. The tests do not decide the degenerate case $\alpha L_\alpha=h/n$.
 
-The modes of $M_*$ have $r$ coordinates $k+1$ and the rest $k$, by moving one count from a larger to a smaller coordinate whenever they differ by at least two. The weights $\nu_\alpha$ converge exponentially fast to the uniform law on these modes, so
+\emph{Passing to high orders.} The modes of $M_*$ have $r$ coordinates $k+1$ and the rest $k$, by moving one count from a larger to a smaller coordinate whenever they differ by at least two. The weights $\nu_\alpha$ converge exponentially fast to the uniform law on these modes, so
 \[
  L_\infty=\lim_{\alpha\to\infty} L_\alpha
    =\frac{r(n-r)}{n(n-1)} .
@@ -531,15 +515,22 @@ Suppose a sequence of nonzero perturbations with $s\to0$ does not increase the l
 \]
 a contradiction.
 
-Finally, \eqref{global} implies a negative definite entropy Hessian at order one on the product of the tangent spaces, since $s^2=h\|v\|_2^2+B$. All count probabilities are positive near the uniform tuple. There the entropy is smooth jointly in the input laws and the order, with a removable singularity at one. By symmetry the uniform tuple is stationary for every order. The Hessian remains negative definite on a common small convex neighborhood for orders sufficiently close to one. Outside that neighborhood the strict Shannon gap persists by compactness and $H_\alpha(P)\le H(P)$ for $\alpha>1$, since $H_\alpha(M_*)\to H(M_*)$.
+\emph{Returning to order one.} Finally, \eqref{global} implies a negative definite entropy Hessian at order one on the product of the tangent spaces, since $s^2=h\|v\|_2^2+B$. All count probabilities are positive near the uniform tuple. There the entropy is smooth jointly in the input laws and the order, with a removable singularity at one. By symmetry the uniform tuple is stationary for every order. The Hessian remains negative definite on a common small convex neighborhood for orders sufficiently close to one. Outside that neighborhood the strict Shannon gap persists by compactness and $H_\alpha(P)\le H(P)$ for $\alpha>1$, since $H_\alpha(M_*)\to H(M_*)$.
 \end{proof}
 
-For $h=n=2$, $L_\alpha=4/(2+2^\alpha)$, so the degenerate case above order one is exactly \eqref{beta}. The binary analysis was needed to resolve that equality.
+For $h=n=2$, $L_\alpha=4/(2+2^\alpha)$, so the degenerate case above order one is exactly \eqref{beta}. Section~\ref{binary} resolves this equality.
 
 \section{Identical inputs suffice above order one}\label{reduction}
-We first solve the min-entropy problem by rounding the expected counts. We then
-adapt the polynomial argument to each finite order above one. The two comparisons
-use different common laws.
+The fixed-mean counterexample in Theorem~\ref{fixed} leaves a choice.
+We can keep the original mean as a constraint on an auxiliary law
+on counts, while allowing the common input law to change. At infinity
+we need a comparison on just the most probable counts. At a finite
+order we need a weighted comparison on all counts.
+
+One coefficient of a generating polynomial handles both tasks.
+It counts assignments of distinct senders to symbols, so the original
+count probabilities enter linearly. The choice of auxiliary law
+determines which weighted average of these probabilities we obtain.
 
 \subsection{A common law from rounded expected counts}
 We determine a common input law directly from the expected counts of arbitrary independent draws. The comparison uses only outcomes within one rounding step of those expectations. Put $\mu_i=hm_i$, $d_i=\floor{\mu_i}$, $\ell_i=\ceil{\mu_i}$, $s=\sum_i\ell_i$ and $q=\ell/s$. Define
@@ -562,7 +553,9 @@ Equality in the inequality holds exactly when $p_1=\cdots=p_h=q$.
 
 Every $z\in\mathcal C$ is a mode for $q$. Indeed, for a positive integer $j$, the sequence $j^t/t!$ has maximum $b(j)$ at both $t=j-1$ and $t=j$, by adjacent ratios. This gives the last equality in \eqref{rounded}, with $0^0=1$. In particular, the asserted inputs attain equality. For the converse we shall average over $\mathcal C$ with carefully chosen weights.
 
-The case of integer expected counts illustrates the connection to the van der Waerden permanent bound \citep{gurvits}. Omit unused symbols and repeat the column $(p_j(i)/\mu_i)_{j=1}^h$ exactly $\mu_i$ times for each $i$. The resulting matrix is doubly stochastic. Its permanent is $P(\mu)\prod_i\mu_i!/\mu_i^{\mu_i}$, so the classical bound $h!/h^h$ gives \eqref{rounded} in this case. For fractional expected counts one cannot repeat a column a fractional number of times. We instead weight several nearby count vectors while preserving their mean.
+The case of integer expected counts illustrates the connection to the van der Waerden permanent bound \citep{gurvits}. Omit unused symbols and repeat the column $(p_j(i)/\mu_i)_{j=1}^h$ exactly $\mu_i$ times for each $i$. The resulting matrix is doubly stochastic. Its permanent is $P(\mu)\prod_i\mu_i!/\mu_i^{\mu_i}$, so the classical bound $h!/h^h$ gives \eqref{rounded} in this case.
+
+For fractional expected counts one cannot repeat a column a fractional number of times. We instead weight several nearby count vectors while preserving their mean.
 
 Discard coordinates with $\mu_i=0$ until the end of the proof. Let $F=\{i:d_i<\ell_i\}$ and $k=h-\sum_i d_i$. Then $\mathcal C$ consists of $d+\mathbf 1_J$ for $J\subseteq F$ of size $k$. When $F$ is nonempty, $1\le k<|F|$. A real polynomial is called stable if it does not vanish when every argument has positive imaginary part. Write $e_k$ for the elementary symmetric polynomial of degree $k$.
 
@@ -612,7 +605,9 @@ The capacity of $R$, the infimum of $R(x)/\prod_j x_j$ for $x>0$, is thus one. B
 \begin{equation}\label{cap}
  [x_1\cdots x_h]R\ \ge\ K:=h!/h^h,
 \end{equation}
-with equality only for $R(x)=((\sum_j x_j)/h)^h$. The right half-plane convention gives the same stability by homogeneity. The equality case gives a power of a linear form, which the value and derivatives at $\mathbf 1$ fix uniquely.
+with equality only for $R(x)=((\sum_j x_j)/h)^h$.
+
+The right half-plane convention gives the same stability by homogeneity. The equality case gives a power of a linear form, which the value and derivatives at $\mathbf 1$ fix uniquely.
 
 Set $W_z=\prod_i z_i!/\mu_i^{z_i}$ and $A=\max_{z\in\mathcal C}P(z)$. Expanding the coefficient gives
 \[
@@ -632,8 +627,6 @@ If $A=D(\ell)$, both \eqref{cap} and $g(u)\le1$ are tight. We claim that equalit
 \]
 Two or more zero floors would imply $h=1+\sum_i d_i\le1+(m_0-2)D_0\le(m_0-1)D_0$, a contradiction. Hence the lemma fixes all but at most one coordinate, and the weighted mean fixes the last one. This proves the claim. In particular $u=\mathbf 1$ and $\mu=hq$.
 
-
-
 For each $x>0$, $\mu\cdot y(x)=\sum_jx_j$. Equality in \eqref{cap} gives $g(y(x))=((\sum_jx_j)/h)^h$. The claim forces every $y_i(x)$ to equal $(\sum_jx_j)/h$ on the positive orthant. Comparing coefficients yields $p_{ji}=\mu_i/h=q_i$ for all $i,j$. Restoring unused symbols preserves the conclusion.
 \end{proof}
 
@@ -651,7 +644,9 @@ For a sample of size $h\ge2$ on $n\ge2$ symbols,
 The minimizing index $s$ is unique. A tuple minimizes the peak probability if and only if all senders use the same permutation of the balanced law with $v_s$ entries $(u_s+1)/s$ and $n-v_s$ entries $u_s/s$.
 \end{theorem}
 \begin{proof}
-For the rounded vector in Theorem~\ref{rounding}, $h\le s\le h+n$ and $\max_z P(z)\ge D(\ell)$. The ratio $b(j+1)/b(j)$ is one for $j=0$ and $(1+1/j)^j$ for $j\ge1$, strictly increasing with $j$. A balancing transfer strictly decreases the product whenever two entries differ by at least two. Thus $D(\ell)\ge D_s$ with equality precisely for balanced integer vectors. Conversely any balanced nonnegative integer vector $\ell$ of sum $s$ gives a law $\ell/s$ with largest atom $D_s$. Indeed choose $s-h$ of its $\min(n,s)\ge s-h$ positive entries and decrement them by one to get a count vector of total $h$. It attains every coordinate maximum in the product formula. Equality in Theorem~\ref{rounding} now gives all optimizers in \eqref{minmode}. Also,
+For the rounded vector in Theorem~\ref{rounding}, $h\le s\le h+n$ and $\max_z P(z)\ge D(\ell)$. The ratio $b(j+1)/b(j)$ is one for $j=0$ and $(1+1/j)^j$ for $j\ge1$, strictly increasing with $j$. A balancing transfer strictly decreases the product whenever two entries differ by at least two. Thus $D(\ell)\ge D_s$ with equality precisely for balanced integer vectors.
+
+Conversely, any balanced nonnegative integer vector $\ell$ of sum $s$ gives a law $\ell/s$ with largest atom $D_s$. Indeed choose $s-h$ of its $\min(n,s)\ge s-h$ positive entries and decrement them by one to get a count vector of total $h$. It attains every coordinate maximum in the product formula. Equality in Theorem~\ref{rounding} now gives all optimizers in \eqref{minmode}. Also,
 \[
  \frac{D_{s+1}}{D_s}=\left(\frac{s}{s+1}\right)^h
        \frac{b(u_s+1)}{b(u_s)}
@@ -667,12 +662,20 @@ For every $n\ge5$ and $h=n-1$, uniform inputs are a strict local maximum but are
 The local statement for arbitrary independent inputs follows from Theorem~\ref{local}. The uniform law gives mode probability $h!/n^h$. The candidate $(2,1,\ldots,1)/(n+1)$ in Theorem~\ref{mode} gives $2h!/(n+1)^h$. Their ratio, biased over uniform, is $2(n/(n+1))^{n-1}<1$ for $n\ge5$. Indeed $(x-1)\ln(1+1/x)$ is increasing for $x\ge1$, and $(6/5)^4>2$. The strict comparison persists for large finite orders by convergence to min-entropy.
 \end{proof}
 
-For example, with four draws on five symbols the largest atom drops from $24/625$ to $1/27$. Here $D_6<D_5,D_7$, so the only optimizing tuples at infinity use the same permutation of this biased law for every draw. One can see the failure of global optimality at a finite order without taking a limit. At order $128$ the biased power sum is at most $70(1/27)^{128}$, since there are $\binom84=70$ outcomes. This is below $5(24/625)^{128}$, a lower bound for the uniform power sum. Yet $L_{128}\ge 1/5$ by the minimum squared distance of an integer count vector from $h\Un$, so Theorem~\ref{local} gives strict local optimality.
-
-
+The map from an integer denominator to the optimal peak has a
+particularly simple shape. Balancing the numerator entries leaves at
+most two consecutive values. Increasing the denominator by one adds
+one unit to a smallest entry. The ratio of successive peak probabilities
+therefore compares the cost of that unit with the gain from normalization.
+Section~\ref{sec:growth} turns this comparison into a rounding rule and
+quantifies the loss in Corollary~\ref{nonglobal} as the alphabet grows.
 
 \subsection{A comparison at every finite order above one}
-We next choose different weights for the same coefficient identity. For a count vector write $z!=\prod_i z_i!$. As before we omit symbols of zero expected count.
+At infinity it was enough to control one of the most likely counts.
+For a finite order, the tangent of \(Q_\alpha\) at a comparison law
+\(M_r\) assigns a weight proportional to \(M_r(z)^{\alpha-1}\) to
+every count \(z\). We choose the generating polynomial so that the
+coefficient in~\eqref{cap} gives precisely this tangent comparison. For a count vector write $z!=\prod_i z_i!$. As before we omit symbols of zero expected count.
 
 \begin{theorem}\label{finite}
 Fix $1<\alpha<\infty$. For each positive expected count vector $\mu$ of total $h$ there is a law $r$ depending only on $\mu$ and $\alpha$ such that every tuple with those expected counts satisfies
@@ -695,7 +698,7 @@ where $C$ normalizes the weights and $a_i>0$. To find $a_i=\exp(w_i)$ minimize
 \]
 With one active symbol the result is immediate. Otherwise the objective is bounded below by $h\max_i w_i-\mu\cdot w-\alpha\ln(h!)$. The linear growth rate is positive uniformly on the unit sphere of the subspace since $\mu_i>0$. The minimizer gives the prescribed gradient as in Lemma~\ref{weights}. It is unique since the Hessian is the covariance matrix of $z$ under the tilted weights and the support contains all $he_i$.
 
-We use the Lorentzian polynomial characterization of \citet[following Th.~2.25]{bh}. The support consists of all nonnegative integer vectors of total $h$, so it satisfies the required exchange condition (move a unit from any surplus to any deficit). It remains to check that each derivative $\partial^\nu g$ of order $h-2$ has Hessian with at most one positive eigenvalue. For its $(i,j)$ entry we have
+\emph{The signature test.} We use the Lorentzian polynomial characterization of \citet[following Th.~2.25]{bh}. The support consists of all nonnegative integer vectors of total $h$, so it satisfies the required exchange condition (move a unit from any surplus to any deficit). It remains to check that each derivative $\partial^\nu g$ of order $h-2$ has Hessian with at most one positive eigenvalue. For its $(i,j)$ entry we have
 \[
  \partial^{\nu+e_i+e_j}g
  =C\,\frac{a^{\nu+e_i+e_j}}{((\nu+e_i+e_j)!)^{\alpha-1}} .
@@ -707,7 +710,7 @@ Thus $g$ is Lorentzian. The substitution $R(x)=g(y(x))$ in the proof of Theorem~
  \sum_z\lambda_z W_z P(z)=[x_1\cdots x_h]R\ge K,
  \qquad W_z=z!/\mu^z,\quad K=h!/h^h .
 \]
-Now choose
+\emph{Recovering the comparison law.} Choose
 \[
  r_i=\frac{(a_i/\mu_i)^{1/(\alpha-1)}}
  {\sum_j(a_j/\mu_j)^{1/(\alpha-1)}} .
@@ -742,7 +745,7 @@ Theorem~\ref{fixed} shows why this freedom matters. At order two
 \eqref{supporting} also gives $Q_2(P)-Q_2(M_r)\ge\sum_z(P(z)-M_r(z))^2$ by
 expanding the square.
 
-\subsection{A comparison for any number of binary inputs}
+\subsection{Can one common law work at every order?}
 For Bernoulli sums, \citet*{mmr} relate R\'enyi
 entropy to variance. Here we seek a comparison with a binomial law at a fixed
 number of trials. In Theorem~\ref{finite} the law $r$ depends on the order. For
@@ -755,7 +758,626 @@ For probability vectors $P,Q$, write $P\succeq Q$ if the sums of the $k$ largest
 \begin{theorem}\label{major}
 Let $P$ be the law of the number of successes in $h\ge2$ independent Bernoulli trials. There exists $t\in[0,1]$ such that $P\succeq B(t)$. If the parameters are not all equal, one may choose $t$ so that $H_\alpha(P)<H_\alpha(B(t))$ simultaneously for all finite $\alpha>0$. Moreover, every maximizer at any positive order, including infinity, has identical parameters. At infinity the maximizing parameters are $1/2$ for odd $h$, and $h/[2(h+1)]$ and its complement for even $h$.
 \end{theorem}
+The key is to vary \(t\) until every surplus \(P_i>B_i(t)\)
+occurs at a binomial mass at least as large as every deficit.
+Then, in decreasing order of the binomial masses, the partial sums
+of \(P-B(t)\) stay nonnegative. The surplus indices form an interval,
+so a continuity argument can balance the two tails.
+Appendix~\ref{app:major} gives the proof and explains the separate
+choice of parameter at infinity.
+
+\section{Interior bounds and two universal orders}\label{sec:finite}
+For the rest of the paper, put
+\[
+ T=\{z\in\Z_{\ge0}^n:\textstyle\sum_i z_i=h\},\qquad
+ M_q(z)=\frac{h!}{\prod_i z_i!}\prod_i q_i^{z_i},\qquad
+ \cQ_a(q)=Q_a(M_q).
+\]
+We write \(u=\Un\) and use \(a\) and \(\alpha\) for the order.
+By Corollary~\ref{identical}, for \(1<a<\infty\) it suffices to
+minimize \(\cQ_a\) over a single probability simplex.
+
+\subsection{No symbol can be discarded}
+\begin{proposition}\label{prop:interior}
+Let \(h\ge1\) and \(1<a<\infty\). Every minimizing \(q\) has full
+support. For each symbol \(i\),
+\[
+ hq_i\ \ge\ \max_{z_i>0} M_q(z)
+       \ \ge\ \cQ_a(q)^{1/(a-1)}
+       =2^{-H_a(M_q)}\ \ge\ \binom{h+n-1}{h}^{-1}.
+\]
+\end{proposition}
 \begin{proof}
+Suppose \(q_i=0\). Change just the first input to
+\((1-t)q+t e_i\) for \(0<t<1\). The cases in which that input uses
+\(q\) or the point mass \(e_i\) give disjoint count supports, distinguished
+by whether \(z_i=0\). If \(R\) is the power sum in the latter case,
+the new power sum is
+\[
+ (1-t)^a\cQ_a(q)+t^aR\le (1-t)\cQ_a(q)+t^a R<\cQ_a(q)
+\]
+for small positive \(t\). This contradicts optimality among independent
+inputs.
+
+Now differentiate \(\cQ_a\) at the interior minimum. Its partial
+derivatives are equal, and their \(q\)-weighted sum is \(ha\cQ_a(q)\)
+by homogeneity. It follows that
+\[
+ \sum_z z_i M_q(z)^a=hq_i\cQ_a(q).
+\]
+The left side is at most
+\(\bigl(\max_{z_i>0} M_q(z)\bigr)^{a-1}\sum_z z_i M_q(z)\), and the
+last sum equals \(hq_i>0\). Each mass with \(z_i>0\) is itself at most
+\(hq_i\). Finally the entropy is bounded by \(\log |T|\).
+\end{proof}
+
+\subsection{Uniformity at orders two and three}
+Balancing two symbols preserves the law of all counts outside that
+pair. After conditioning on those counts, there are at most \(h\)
+binomial problems to solve, regardless of the alphabet size. This is
+why the order intervals in the next theorem can be chosen before
+the alphabet.
+\begin{theorem}\label{thm:uniform}
+For each sample size \(h\ge1\) and each \(c\in\{2,3\}\) there exists
+\(\varepsilon_{h,c}>0\) such that for every finite nonempty alphabet
+and every order \(|\alpha-c|<\varepsilon_{h,c}\), the tuple of uniform
+laws is the unique maximizer. The radius is independent of the alphabet size.
+\end{theorem}
+
+At order two, orthogonality of distinct monomials on the \(n\)-torus gives
+\[
+ \cQ_2(q)=\frac{1}{(2\pi)^n}\int_{[0,2\pi]^n}
+          \left|\sum_i q_i e^{\mathrm i\theta_i}\right|^{2h}\,d\theta .
+\]
+The integrand is convex in the real vector \(q\). For distinct vectors
+\(q,r\), their trigonometric linear forms differ on a nonempty open set
+(for example their difference has squared integral proportional to
+\(\|q-r\|_2^2\)). Strict convexity of \(|w|^{2h}\) on the complex plane
+therefore gives strict convexity of \(\cQ_2\). Its unique minimum is uniform
+by permutation symmetry.
+
+At order three we use the conditional split described above.
+To extend the comparison to nearby orders we need a strict derivative
+bound that survives at the fair split. The coordinate \(r=p(1-p)\)
+removes the zero in the first derivative caused by symmetry.
+
+\begin{lemma}\label{lem:bin}
+For every integer \(h\ge1\), the sum of the cubes of the atom probabilities
+of \(\operatorname{Bin}(h,p)\) has its unique minimum at \(p=1/2\).
+As a function of \(r=p(1-p)\), this sum has strictly negative derivative for
+\(0<r\le1/4\).
+\end{lemma}
+
+The proof in Appendix~\ref{app:cube} expands the cubic sum in
+powers of \(r^3/(1-3r)^2\) after factoring out \((1-3r)^h\).
+The coefficients are positive. After normalization, the required
+derivative bound becomes a bound on a mean. A recurrence for the
+coefficients controls the third moment, and Jensen's inequality
+then gives the mean bound.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:uniform}]
+To minimize \(\cQ_3(q)\), average any unequal pair of probabilities in
+\(q\), holding their sum fixed. Group the possible counts by the counts
+outside the pair. The marginal masses of these groups do not change.
+Within each group the number of occurrences of the first symbol of the
+pair is binomial, with the number of trials equal to the combined count
+of the pair. Each conditional cubic power sum is multiplied by the cube
+of the corresponding group mass. Lemma~\ref{lem:bin} decreases or
+preserves every contribution. The group in which all \(h\) draws lie in
+the pair has positive mass, so the decrease is strict for unequal
+probabilities. Thus any minimizing common law must be uniform.
+
+To obtain neighborhoods independent of the alphabet size, consider
+\(1\le m\le h\) and let \(f_{\alpha,m}(p)\) be the power sum of
+\(\Bin(m,p)\). For \(0\le p<1/2\) put
+\[
+ B_{\alpha,m}(p)=-\frac{f'_{\alpha,m}(p)}{1-2p},\qquad
+ B_{\alpha,m}(1/2)=\tfrac12 f''_{\alpha,m}(1/2).
+\]
+This extension is jointly continuous for \(\alpha>1\) and
+\(0\le p\le1/2\). At zero the one-sided derivative is \(-m\alpha\).
+Near \(1/2\), symmetry gives \(f'_{\alpha,m}(1/2)=0\), so continuity
+follows by integrating the jointly continuous second derivative.
+
+For order three, Lemma~\ref{lem:bin} gives strict positivity throughout
+this closed interval. At order two, strict convexity and symmetry give
+positivity below \(1/2\). At the midpoint the torus integrand above
+reduces to \((1-2p(1-p)(1-\cos\theta))^m\), where \(\theta\) is the
+phase difference. Its second derivative there is nonnegative and
+strictly positive for \(0<\theta<\pi\), so the integral is positive.
+
+Compactness now gives a neighborhood of each order on which
+\(B_{\alpha,m}>0\) for all \(p\) in the interval. Intersect these
+neighborhoods over \(m=1,\ldots,h\). The same conditioning argument
+as at order three, with each group weighted by its mass to the power
+\(\alpha\), proves that averaging any unequal pair strictly lowers
+the power sum.
+\end{proof}
+
+\newpage
+\section{Optimal laws at large finite orders}\label{sec:large}
+As the order grows, only the most probable counts contribute
+appreciably to the power sum. Their relative weights still matter.
+A perturbation of size \(1/\alpha\) changes their log masses by
+\(O(1/\alpha)\), which becomes a change of order one after taking
+the \(\alpha\)-th powers. This explains both the scale of the
+displacement and the finite sum in the function \(\Phi\) below.
+
+Fix \(h,n\ge2\). Let \(q_*=\ell/s\) be a representative of the
+unique orbit at infinity in Theorem~\ref{mode}, with \(\ell\) balanced.
+Write \(V=\{v\in\R^n:\sum_i v_i=0\}\) and use the log coordinates
+\[
+ \theta_i=\ln q_i-\frac1n\sum_j\ln q_j,\qquad
+ q(\theta)=\softmax(\theta),\qquad
+ \psi(\theta)=\ln\sum_j e^{\theta_j}.
+\]
+Let \(\theta_*\) denote the coordinates of \(q_*\).
+Let \(A\subset T\) be the set of modes of \(M_{q_*}\), and define
+\[
+ \Phi(y)=\ln\sum_{z\in A}\exp\!\bigl((z-hq_*)\cdot y\bigr),\qquad y\in V.
+\]
+
+\begin{theorem}\label{thm:high}
+For each fixed \(h,n\ge2\), there is a finite order \(\alpha_0\) such that for
+every \(\alpha>\alpha_0\) all maximizing common laws are the permutations of
+one law \(q_\alpha\). Its probabilities are constant within each level set of
+\(\ell\), and two distinct levels of \(\ell\) give two distinct probabilities
+for \(q_\alpha\). In particular, if \(q_*\) is uniform, the uniform law
+uniquely maximizes the entropy for every sufficiently large order.
+
+For the representative \(q_\alpha\) converging to \(q_*\), the function
+\(\Phi\) has a unique minimizer \(y_*\) on \(V\), and
+\[
+ \theta_\alpha=\theta_*+\frac{y_*}{\alpha}
+                  +O(\alpha^{-2}).
+\]
+Consequently
+\[
+ q_\alpha=q_*+\frac1\alpha
+       \bigl(\operatorname{diag}(q_*)-q_*q_*^{\mathsf T}\bigr)y_*
+       +O(\alpha^{-2}).
+\]
+The maximizing tuples consist of identical copies of one such law.
+\end{theorem}
+
+\begin{proof}
+\emph{The geometry of the modes.}
+The proof uses the modes twice. Their convex hull forces an optimizer
+to lie within \(O(1/\alpha)\) of the limiting law. Inside that
+neighborhood, their covariance gives strict convexity and determines
+the first correction.
+
+First, \(q_*\) has full support. If a minimizing common law assigns zero
+mass to some symbol, transfer a small total probability \(\varepsilon>0\)
+to that symbol by scaling the old probabilities by \(1-\varepsilon\).
+Every old positive mass scales by \((1-\varepsilon)^h\), and each count
+using the added symbol has probability tending to zero with
+\(\varepsilon\). Finiteness gives a strict reduction of the peak. Hence every
+\(\ell_i>0\).
+
+Set \(\ell'=\lceil hq_*\rceil\) coordinatewise, and \(s'=\sum_i\ell_i'\).
+Theorem~\ref{rounding} gives a restricted peak at least as large as the peak of
+\(M_{\ell'/s'}\). This peak is at least the global minimum and the restricted
+peak is at most the peak of \(M_{q_*}\), which attains that minimum.
+The equality clause gives \(q_*=\ell'/s'\). The score of \(\ell'\) is the
+minimum peak. By the balancing inequality and realizability of each
+balanced score in Theorem~\ref{mode}, the minimizing index is \(s'=s\). Thus
+\(\ell_i=\lceil hq_{*,i}\rceil\).
+
+The first step from \(s=h\) lowers the score. In the ratio
+\(D_{h+1}/D_h\) from Theorem~\ref{mode}, the cost of increasing a
+numerator is \(b(u+1)/b(u)\) with \(u=\lfloor h/n\rfloor<h\).
+It is strictly smaller than the normalization factor
+\(b(h+1)/b(h)=(1+1/h)^h\). Hence \(s>h\).
+Let \(k=s-h\). The ceiling identity now gives
+\[
+ 0<\ell_i-hq_{*,i}=\frac{k\ell_i}{s}<1\qquad(1\le i\le n),
+\]
+so \(0<k<n\). Since \(\ell_i^{z_i}/z_i!\) is maximized at \(z_i=\ell_i-1\)
+and \(\ell_i\), and these coordinatewise maxima can all be attained
+together, the modal set is
+\[
+ A=\{\ell-\ones_J:J\subseteq\{1,\dots,n\},\ |J|=k\}.
+\]
+The convex hull of the vectors \(\ones_J\) is
+\(\{x\in[0,1]^n:\sum_i x_i=k\}\). In fact a vertex with fractional
+coordinates would have two such coordinates, and moving a small amount
+between them would contradict extremality. Hence \(hq_*\) lies in the
+relative interior of \(\operatorname{conv} A\), and \(A-A\) spans \(V\).
+There is a constant \(c>0\) with
+\begin{equation}\label{eq:localcone}
+ \max_{z\in A}(z-hq_*)\cdot v\ \ge\ c\|v\|
+       \qquad(v\in V).
+\end{equation}
+
+\emph{Locating all optimizers.} For \(\alpha>1\) minimizing \(\cQ_\alpha(q)\)
+is equivalent to maximizing \(H_\alpha(M_q)\). Write \(P(q)=\max_{z\in T}
+M_q(z)\) and let \(q_\alpha\) be any minimizer of \(\cQ_\alpha\).
+Then
+\begin{equation}\label{eq:limitcomparison}
+ P(q_*)\le P(q_\alpha)\le \cQ_\alpha(q_\alpha)^{1/\alpha}
+         \le |T|^{1/\alpha}P(q_*).
+\end{equation}
+Compactness and the classification at infinity imply that every optimizer
+is eventually near some permutation of \(q_*\), uniformly over the set
+of optimizers. Choose small disjoint neighborhoods of the distinct
+permutations inside the open simplex. In the neighborhood of \(q_*\),
+use \(\theta\) coordinates and write
+\[
+ f_z(\theta)=\ln M_{q(\theta)}(z)
+            =\ln\frac{h!}{\prod_i z_i!}+z\cdot\theta-h\psi(\theta).
+\]
+For every \(z\in A\), its value at \(\theta_*\) is \(\ln P(q_*)\), and
+its gradient there is \(z-hq_*\). Taylor's theorem and~\eqref{eq:localcone} give
+\(\ln P(q(\theta))-\ln P(q_*)\ge(c/2)\|\theta-\theta_*\|\) on a
+sufficiently small neighborhood. By~\eqref{eq:limitcomparison} every optimum in this neighborhood
+has \(\|\theta-\theta_*\|\le C/\alpha\), where \(C=2\ln |T|/c\).
+
+\emph{Uniqueness in each neighborhood.} For any \(\theta\) in this ball, define
+\(\nu_{\alpha,\theta}(z)\propto\exp(\alpha f_z(\theta))\) on \(T\).
+There is a lower bound \(\varepsilon>0\) for the weight of every \(z\in A\)
+uniformly over the ball for all large \(\alpha\). Indeed the \(f_z\) have a
+common Lipschitz bound \(B\) on a fixed neighborhood and at \(\theta_*\) all
+active masses attain the largest log mass. Each active summand divided by
+the largest summand is therefore at least \(\exp(-2BC)\). As \(A-A\)
+spans \(V\), the pairwise formula
+\[
+ \operatorname{Var}_{\nu_{\alpha,\theta}}(Z\cdot v)
+  =\tfrac12\sum_{z,w}\nu_{\alpha,\theta}(z)\nu_{\alpha,\theta}(w)
+                      ((z-w)\cdot v)^2
+\]
+bounds the variance below by \(c_1\|v\|^2\) for a constant \(c_1>0\) on \(V\).
+On \(V\) the Hessian is
+\[
+ \nabla^2\ln \cQ_\alpha(q(\theta))
+       =\alpha^2\Cov_{\nu_{\alpha,\theta}}(Z)
+        -h\alpha\bigl(\operatorname{diag}(q(\theta))
+                         -q(\theta)q(\theta)^{\mathsf T}\bigr).
+\]
+The operator norm of the last covariance matrix is at most \(1\).
+For all large enough \(\alpha\), strict convexity on the ball gives
+at most one global minimizer there. Symmetry moves a global minimizer to
+each neighborhood and fixes its representative under permutations
+preserving \(\ell\). Convergence preserves the separation of distinct
+levels. This proves the optimizer assertions.
+
+\emph{The first correction.} The function \(\Phi\) is strictly convex since \(A-A\) spans \(V\), and is
+coercive by~\eqref{eq:localcone}. Its unique minimizer \(y_*\) satisfies
+\[
+  G(y_*):=\frac{\sum_{z\in A}z\exp(z\cdot y_*)}
+                 {\sum_{z\in A}\exp(z\cdot y_*)}=hq_* .
+\]
+For \(y_\alpha=\alpha(\theta_\alpha-\theta_*)\), stationarity of the
+finite-order objective gives
+\(\mathbb E_{\nu_{\alpha,\theta_\alpha}} Z=hq_\alpha\). Within \(A\) the
+conditional law of \(\nu_{\alpha,\theta_\alpha}\) is exactly proportional to
+\(\exp(z\cdot y_\alpha)\) because all active masses agree at \(\theta_*\).
+All other \(z\) have a fixed positive log gap at \(\theta_*\), so their
+combined tilted mass is exponentially small since \(y_\alpha\) stays
+bounded. It follows that \(G(y_\alpha)-G(y_*)=O(1/\alpha)\).
+On any closed ball containing \(y_*\) and the \(y_\alpha\), the Hessian of
+\(\Phi\) has a uniform positive lower bound on \(V\). The differences \(A-A\) span \(V\) and the normalized weights are uniformly bounded below there.
+Applying the mean-value identity along the segment from \(y_*\) to
+\(y_\alpha\) gives \(\|y_\alpha-y_*\|=O(1/\alpha)\).
+Taylor expansion of \(\softmax\) then gives the second formula.
+\end{proof}
+
+\section{Growing samples and alphabets}\label{sec:growth}
+
+How large can the advantage of a biased law become? The expansion in
+Theorem~\ref{thm:high} fixes \(h\) and \(n\), and its error constant
+can depend on both. Here we let \(h\) and \(n\) grow together. The
+key simplification is that the integer score of Theorem~\ref{mode}
+has an exact convex interpolation after taking logarithms.
+
+Write \(H_\alpha^*(h,n)\) for the largest entropy of the count vector
+over all independent inputs. Let \(B(x)\) interpolate the values
+\(\ln b(j)\) linearly between successive nonnegative integers, with
+\(b(0)=1\) and \(b(j)=j^j/j!\) for \(j\ge1\). Its successive slopes are
+\[
+ c_0=0,\qquad c_j=j\ln(1+1/j)\quad(j\ge1).
+\]
+They increase strictly to one. For each \(\rho>0\) define
+\[
+ F_\rho(x)=B(x)-\rho\ln x,\qquad
+ x_\rho=\arg\min_{x>0} F_\rho(x).
+\]
+There are two competing effects. Increasing the denominator reduces
+the peak through the term \(-\rho\ln x\). It also raises the numerator
+cost \(B(x)\). Between two consecutive integers this cost has constant
+slope, so the optimum moves with \(\rho\). At an integer the slope
+jumps, and the optimum can stay fixed over an interval of densities.
+Figure~\ref{fig:denominator} shows the resulting plateaus.
+
+\begin{theorem}\label{thm:growth}
+\emph{Finite dimensions.} For \(h,n\ge2\), set \(\rho=h/n\).
+The optimal denominator at infinity
+belongs to \(\{\lfloor nx_\rho\rfloor,\lceil nx_\rho\rceil\}\).
+For each integer \(j\ge1\),
+\begin{equation}\label{eq:bands}
+ x_\rho=
+ \begin{cases}
+ j, & jc_{j-1}\le\rho\le jc_j,\\[2pt]
+ \rho/c_j, & jc_j<\rho<(j+1)c_j.
+ \end{cases}
+\end{equation}
+In particular, throughout each closed interval in the first line
+the uniform tuple uniquely maximizes min-entropy.
+
+\emph{Proportional growth.} If \(n\to\infty\), \(h/n\to\rho\in(0,\infty)\) and
+\(\alpha_n\to\infty\), allowing \(\alpha_n=\infty\), then
+\begin{equation}\label{eq:rate}
+ \lim_{n\to\infty}\frac{H_{\alpha_n}^*(h,n)}{n}
+   =\frac{\rho\bigl(1+\ln(x_\rho/\rho)\bigr)-B(x_\rho)}{\ln 2}.
+\end{equation}
+For the min-entropy optimizer, if \(j<x_\rho<j+1\), the fraction of
+symbols at the higher probability level tends to \(x_\rho-j\).
+\end{theorem}
+
+\begin{proof}
+\emph{The continuous minimum.}
+The function \(F_\rho\) is strictly convex. It diverges at zero and at
+infinity, since \(B\) eventually has slope bounded away from zero.
+At an integer \(j\) its one-sided derivatives are
+\(c_{j-1}-\rho/j\) and \(c_j-\rho/j\). They straddle zero exactly
+on the first interval of~\eqref{eq:bands}. Between \(j\) and \(j+1\)
+the derivative vanishes at \(x=\rho/c_j\), giving the second interval.
+The formulas agree at their common endpoints, so \(x_\rho\) varies
+continuously with \(\rho\).
+
+\emph{The integer minimum.}
+The right derivative at \(x=\rho\) is negative, since every slope
+of \(B\) is less than one. At \(x=\rho+1\) the left slope of \(B\)
+is \(c_k\) for \(k=\lceil\rho\rceil\). It exceeds
+\(k/(k+1)\ge\rho/(\rho+1)\), by integrating \(1/t\) from \(k\)
+to \(k+1\). Thus \(\rho<x_\rho<\rho+1\).
+Both adjacent grid points lie in the allowed range. For \(\rho=h/n\)
+the score satisfies the exact identity
+\[
+ \frac{\ln D_s}{n}
+ =\frac{\ln(h!)}{n}-\rho\ln n+F_\rho(s/n).
+\]
+Strict decrease and then strict increase leave only the two stated
+candidates. Theorem~\ref{mode} excludes a tie. When \(x_\rho=j\)
+the minimizing integer is \(nj\), so all numerator entries are \(j\).
+
+\emph{The entropy limit.}
+Put \(\rho_n=h/n\). The minimizing denominator satisfies
+\(|s/n-x_{\rho_n}|<1/n\), hence \(s/n\to x_\rho\). At a noninteger
+limit the balanced numerator has \(s-jn\) entries equal to \(j+1\)
+for all large \(n\). This proves the assertion about the two levels.
+Stirling's formula in the exact identity gives~\eqref{eq:rate} at
+infinity. For any finite law \(P\) and \(a>1\),
+\[
+ H_\infty(P)\le H_a(P)\le\frac{a}{a-1}H_\infty(P).
+\]
+Indeed, for a largest mass \(p\), the power sum lies between
+\(p^a\) and \(p^{a-1}\). Taking maxima and dividing by \(n\) now
+gives the same limit for every sequence of diverging orders.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(388,132)(-22,-17)
+\small
+\put(0,0){\rule{352pt}{.4pt}}
+\put(0,0){\rule{.4pt}{107pt}}
+\put(-8,108){\makebox(0,0)[r]{\(x_\rho\)}}
+\put(359,0){\makebox(0,0){\(\rho\)}}
+\put(0,-9){\makebox(0,0){\(0\)}}
+\linethickness{0.35pt}
+\multiput(120,0)(0,3){15}{\rule{.4pt}{1.2pt}}
+\multiput(0,43.28)(3,0){40}{\rule{1.2pt}{.4pt}}
+\put(120,43.28){\makebox(0,0){\(\bullet\)}}
+\put(114,51){\makebox(0,0)[r]{\(\rho=1\)}}
+\put(-3,30){\rule{6pt}{.4pt}}\put(-8,30){\makebox(0,0)[r]{1}}
+\put(-3,60){\rule{6pt}{.4pt}}\put(-8,60){\makebox(0,0)[r]{2}}
+\put(-3,90){\rule{6pt}{.4pt}}\put(-8,90){\makebox(0,0)[r]{3}}
+\put(120,-3){\rule{.4pt}{6pt}}\put(120,-11){\makebox(0,0){1}}
+\put(240,-3){\rule{.4pt}{6pt}}\put(240,-11){\makebox(0,0){2}}
+\linethickness{1.1pt}
+\qbezier(0.00,30.00)(41.59,30.00)(83.18,30.00)
+\qbezier(83.18,30.00)(124.77,45.00)(166.36,60.00)
+\qbezier(166.36,60.00)(180.49,60.00)(194.62,60.00)
+\qbezier(194.62,60.00)(243.28,75.00)(291.93,90.00)
+\qbezier(291.93,90.00)(301.32,90.00)(310.70,90.00)
+\qbezier(310.70,90.00)(326.35,94.53)(342.00,99.07)
+\end{picture}
+\caption{The continuous denominator in units of the alphabet size.
+Flat segments give uniform optimizers at infinity. Along each rising segment the limiting fraction of symbols
+at the higher probability level increases from zero to one.
+The dotted lines mark density one.}
+\label{fig:denominator}
+\end{figure}
+
+\subsection{The cost of uniform sampling}
+On a plateau all optimal integer numerators agree. Inside a rising segment
+a positive fraction of symbols eventually receive each of two
+different weights. For a particular finite alphabet the rounding
+step can still select a uniform law. The following limit distinguishes
+these possibilities without having to resolve every finite comparison.
+
+\begin{corollary}\label{cor:loss}
+Under the proportional growth hypotheses of Theorem~\ref{thm:growth},
+the loss per symbol under uniform sampling converges to
+\begin{equation}\label{eq:gainrate}
+ \lim_{n\to\infty}
+ \frac{H^*_{\alpha_n}(h,n)-H_{\alpha_n}(\Mult(h,\Un))}{n}
+ =\Delta(\rho):=\frac{F_\rho(\lceil\rho\rceil)-F_\rho(x_\rho)}{\ln 2}.
+\end{equation}
+This limit is positive exactly on the open rising segments of
+Figure~\ref{fig:denominator}. If it is positive, uniform sampling
+also incurs a loss at least linear in \(n\) at every fixed order
+\(a>1\) satisfying \(a>A/\Delta(\rho)\), where \(A\) denotes
+the limit in~\eqref{eq:rate}.
+\end{corollary}
+
+\newpage
+\begin{proof}
+For finite \(h,n\) the uniform peak is \(D_{jn}\) with
+\(j=\lceil h/n\rceil\), since all numerators equal \(j\).
+Applying the entropy bounds from the proof of Theorem~\ref{thm:growth}
+to this law gives~\eqref{eq:gainrate} by the same limit calculation.
+When \(\rho=j\) is an integer, \(\lceil h/n\rceil\) may take either
+value \(j\) or \(j+1\) along the sequence. Both give the same limit since
+\(F_j(j+1)-F_j(j)=c_j-j\ln(1+1/j)=0\).
+Since \(\rho<x_\rho<\rho+1\), an integer minimizer must be
+\(\lceil\rho\rceil\). Strict convexity gives precisely the stated
+criterion for a positive loss.
+
+At fixed order \(a>1\), the optimum is at least the optimum at infinity,
+while the uniform entropy is at most \(a/(a-1)\) times its value at
+infinity. The lower limit of the loss per symbol is therefore at least
+\(A-a(A-\Delta(\rho))/(a-1)\), positive under the stated hypothesis.
+\end{proof}
+
+\paragraph{Reading the example at density one.}
+The dotted lines in Figure~\ref{fig:denominator} mark
+\(\rho=1\) and \(x_1=1/\ln 2\). At this point the optimal integer
+numerators are eventually ones and twos.
+Thus a fraction approaching \(1/\ln 2-1\) of the symbols receive
+twice the probability of each remaining symbol at infinity.
+The limiting loss is
+\[
+  \Delta(1)=\frac{\ln 2-1-\ln(\ln 2)}{\ln 2}
+  \simeq 0.08607\quad\text{bits per symbol}.
+\]
+In particular, take \(h=n-1\). Corollary~\ref{nonglobal} shows that
+every sufficiently small perturbation of the uniform tuple lowers
+min-entropy. Yet the optimal law gains \(\Delta(1)n+o(n)\) bits.
+The local test and the global comparison thus give different answers
+even at the scale of entropy per symbol.
+
+\section{Open questions}
+\paragraph{Fixed orders in growing dimension.}
+What is the limiting entropy per symbol when \(h/n\to\rho>0\) and
+the order \(a>1\) is fixed? At orders two and three
+Theorem~\ref{thm:uniform} reduces this to one multinomial law.
+For general \(a\), Corollary~\ref{cor:loss} gives a sufficient
+condition for linear loss under uniform sampling. The entropy bounds
+used there leave a gap at fixed order.
+
+\paragraph{A common comparison across orders.}
+For a given tuple with two different input laws, can a single common
+law strictly improve every positive finite order simultaneously?
+Theorem~\ref{major} does this for two symbols. On larger alphabets
+the comparison law in Theorem~\ref{finite} can depend on the order.
+
+\appendix
+\renewcommand{\thetheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\thelemma}{\thesection.\arabic{lemma}}
+\renewcommand{\thecorollary}{\thesection.\arabic{corollary}}
+\renewcommand{\theproposition}{\thesection.\arabic{proposition}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\theHtheorem}{appendix.\thesection.\arabic{theorem}}
+\renewcommand{\theHlemma}{appendix.\thesection.\arabic{lemma}}
+\renewcommand{\theHcorollary}{appendix.\thesection.\arabic{corollary}}
+\renewcommand{\theHproposition}{appendix.\thesection.\arabic{proposition}}
+\renewcommand{\theHequation}{appendix.\thesection.\arabic{equation}}
+\newcommand{\resetappendix}{\setcounter{theorem}{0}\setcounter{lemma}{0}%
+\setcounter{corollary}{0}\setcounter{proposition}{0}\setcounter{equation}{0}}
+\clearpage
+\resetappendix
+\section{Auxiliary proofs for small alphabets and binomial laws}\label{app:two}
+\subsection{Why the hypotheses on unordered pairs matter}
+Independence is essential. On $\{0,1\}$ a joint law placing mass $1/3$ on each of $(0,0)$, $(0,1)$, and $(1,1)$ has sum entropy $\log 3>3/2$. The Sidon hypothesis matters as well. On $\{0,1,2\}\subset\Z$ uniform inputs give masses $(1,2,3,2,1)/9$. Replacing one input by the uniform law on the endpoints gives $(1,1,2,1,1)/6$ and increases entropy. This arithmetic progression belongs to the interval problem studied by \citet{interval}.
+
+\subsection{How the binary bias changes}
+Use the notation of Section~\ref{binary}. For a common binary law
+\((a,1-a)\), write \(w=\tfrac12\ln(a/(1-a))\) and let \(T(a)\)
+be the power sum differentiated in~\eqref{der}.
+In fact $a_\alpha$ increases strictly from $1/2$ to $2/3$ on $(\beta,\infty)$. For fixed $w>0$ consider
+\[
+ L_w(t)=\ln\frac{\sinh((2t+1)w)}{\sinh w}-t\ln 2,\qquad t\ge0.
+\]
+This strictly concave function vanishes at zero. At a positive zero it must therefore cross downwards. For fixed $t>0$ it increases strictly with $w$ by the argument following \eqref{der}. Hence the positive root in $w$ increases with $t=\alpha-1$. At $w_*=(\ln 2)/2$, the ratio of hyperbolic sines equals $2^t(2-2^{-2t})>2^t$, so the root stays below $w_*$. Its lower limit is zero by continuity and the strict inequality in \eqref{der} at $\beta$ for $w>0$. Its upper limit is $w_*$ since $L_w(t)/t\to 2w-\ln2<0$ for each $0<w<w_*$.
+
+\begin{proposition}\label{onset}
+Put $b_0=2\beta-1$, $A_0=b_0\ln2-2$ and $B_0=b_0(b_0^2-1)/6$. Let $G_\alpha$ be the gain in bits of the optimal binary output over fair inputs. For $\epsilon=\alpha-\beta\downarrow0$,
+\begin{align}
+ a_\alpha-\tfrac12&=\tfrac12\sqrt{A_0/B_0}\,\epsilon^{1/2}
+       +O(\epsilon^{3/2}),\label{sqrt}\\
+ G_\alpha&=\frac{A_0^2}{4B_0(\beta-1)\ln2}\,\epsilon^2+O(\epsilon^3).
+ \label{gain}
+\end{align}
+As $\alpha\to\infty$,
+\begin{equation}\label{tail}
+ \tfrac23-a_\alpha=\frac{2\ln2}{9(\alpha-1)}+O((\alpha-1)^{-2}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The right side of \eqref{der} is analytic in $(\epsilon,w^2)$ near zero after
+removing the singularity. Its expansion is
+\[
+ -A_0\epsilon+B_0 w^2+O((|\epsilon|+w^2)^2).
+\]
+Both coefficients $A_0,B_0$ are positive. The implicit function theorem gives $w_\alpha^2=(A_0/B_0)\epsilon+O(\epsilon^2)$ at the optimum. Since $a=(1+\tanh w)/2$, this gives \eqref{sqrt}. To compute the gain, multiply \eqref{der} by $2\alpha(a-b)(ab)^{\alpha-1}\,da/dw$ and integrate from zero to $w_\alpha$. The multiplier is $\beta\,4^{1-\beta} w[1+O(\epsilon+w^2)]$. It follows that
+\[
+ T(1/2)-T(a_\alpha)
+ =\beta\,4^{1-\beta}\frac{A_0^2}{4B_0}\epsilon^2+O(\epsilon^3).
+\]
+At $\beta$ the fair power sum is $4^{-\beta}(2+2^\beta)=\beta4^{1-\beta}$. Taking the log ratio proves \eqref{gain}.
+
+For the other limit put $t=\alpha-1$ and $w=w_\alpha$. The root equation becomes
+\[
+ 2t(w_*-w)=\ln(1-e^{-2(2t+1)w})-\ln(1-e^{-2w}).
+\]
+As $w\to w_*$ the right side tends to $\ln 2$. Hence $w_*-w=O(1/t)$, and substitution gives $\ln2+O(1/t)$ on the right. Since $da/dw=4/9$ at $w_*$, \eqref{tail} follows.
+\end{proof}
+
+\subsection{The tangent on three symbols}\label{app:tangent}
+A single curvature test cannot handle all orders. For example,
+the expression in~\eqref{curv} is negative at \(t=99,z=9/10\).
+We use convexity in the lower range. In the upper range we compare
+the function directly with the tangent at one.
+
+\begin{proof}[Proof of Lemma~\ref{support}]
+The function \(f_\alpha\) is defined in~\eqref{jens}. We compare it with
+the line through \(f_\alpha(1)\) of slope \(f'_\alpha(1)\).
+Put $t=\alpha-1$. For $0<x<3/2$ put $z=x/(3-x)\in(0,1)$. Differentiating the first branch gives
+\begin{equation}\label{curv}
+ \frac{f_\alpha''(x)}{\alpha [x(3-x)]^t}
+    =2(2t+1)z^t+t(1-z)^2/z-2.
+\end{equation}
+Here $x^2/[x(3-x)]=z$ and $(3-2x)^2/[x(3-x)]=(1-z)^2/z$. First suppose $2\le t\le12$. Write $s=-\sqrt t\ln z$. Since $2\sinh(v/2)\ge v$ for $v\ge0$, the sum of the first two terms is at least
+\[
+              2(2t+1)e^{-s\sqrt t}+s^2.
+\]
+For fixed $s$ the natural logarithm of the first summand is strictly concave in $r=\sqrt t$, since its second derivative is $4(1-2r^2)/(2r^2+1)^2<0$. Thus, holding $s$ fixed, we only need the two endpoint estimates. They hold for every $s\ge0$. Write $w=s\sqrt t$ at each endpoint.
+
+For $t=2$ the tangent to $e^{-w}$ at $2$ gives
+\[
+ 10e^{-w}+w^2/2\ge c(3-w)+w^2/2\ge3c-c^2/2>2,\qquad c=10/e^2.
+\]
+For $t=12$ the tangent at $4$ gives
+\[
+ 50e^{-w}+w^2/12\ge d(5-w)+w^2/12\ge5d-3d^2>2,\qquad d=50/e^4 .
+\]
+Indeed $1<c<2$ and $2/3<d<1$, for instance from $8/3<e<11/4$. This proves strict convexity on the first branch. The second is strictly convex and the join is differentiable.
+
+For $\alpha\ge13$ let $g(x)=[x(3-x)/2]^\alpha$ on $[0,3/2]$. The sign of $g''$ in the interior is the sign of
+\[
+ (\alpha-1)(3-2x)^2-2x(3-x).
+\]
+This decreases strictly from positive to negative and is positive at $1$. Hence $g$ is above its tangent at $1$ on $[0,1]$. To the right the difference from the tangent first increases and can then only decrease, so its minimum on $[1,3/2]$ is at an endpoint. At $3/2$ the required inequality is
+\[
+                    (9/8)^\alpha\ge1+\alpha/4 .
+\]
+It holds strictly at $13$ since $4\cdot9^{13}>17\cdot8^{13}$, and the secant slope $((9/8)^\alpha-1)/\alpha$ increases with $\alpha$. Adding the strictly convex term $x^{2\alpha}$ to $2^\alpha g(x)$ makes the supporting inequality strict away from one on the first branch.
+
+To extend beyond $3/2$ we also need the slope there. We have
+$f_\alpha'(3/2)=2\alpha(3/2)^{2\alpha-1}$ and $f_\alpha'(1)=\alpha(2+2^{\alpha-1})$.
+After division by $\alpha 2^{\alpha-1}$ the former is $(8/3)(9/8)^\alpha$ and the latter is $1+2^{2-\alpha}$. The first exceeds $8/3$ whereas the second is at most $1+2^{-11}$. Convexity of the second branch completes the proof.
+\end{proof}
+
+\newpage
+\subsection{A single binomial comparison for all finite orders}\label{app:major}
+For this argument \(P_i\) denotes the probability of exactly \(i\)
+successes, and \(B_i(t)\) denotes the corresponding binomial probability.
+The parameter \(t\) will be chosen by looking at where the signs of
+\(P_i-B_i(t)\) change.
+\begin{proof}[Proof of Theorem~\ref{major}]
 A binomial law is immediate for identical parameters. Conversely, equality in law
 to $B(t)$ forces identical parameters by matching the mean and variance. Hence
 suppose that the parameters differ.
@@ -781,40 +1403,631 @@ parameter.
 Finally, for $n=2$ the unique minimizing index of Theorem~\ref{mode} is $s=h+1$. Indeed $D_{h+1}/D_h<1$ and $D_{h+2}/D_{h+1}>1$. For the first comparison use $u_h<h$ and strict increase of $(1+1/j)^j$. For the second, putting $u=\lfloor(h+1)/2\rfloor$, one needs $u\ln(1+1/u)>h\ln(1+1/(h+1))$. Jensen's inequality for $u/(u+x)$ on $0\le x\le1$ gives $u\ln(1+1/u)>2u/(2u+1)\ge h/(h+1)$, whereas the right side is below $h/(h+1)$. The balanced vectors at $s=h+1$ give the stated parameters.
 \end{proof}
 
-\section{Conclusion}
-Two independent draws admit a complete classification. The binary transition is
-global, whereas three symbols suffice to make uniformity uniquely optimal at every
-positive order. With more draws the number of modal count vectors controls local
-behavior at high orders. The four-draw example shows why local analysis alone
-cannot determine global optimality. Every maximizer has identical input laws at
-each positive order, and the largest atom admits an exact integer optimization.
-For $h,n\ge3$ and a finite order above one, which common laws are globally
-optimal? For a given heterogeneous tuple on three or more symbols, can one common
-law strictly improve all positive finite orders simultaneously? Throughout,
-observing counts is equivalent to observing a sum only when the sum identifies the
-multiset. In particular, the results do not resolve Gu's distinct questions about
-binary vectors.
+\newpage
+\subsection{The cubic binomial sum}\label{app:cube}
+For a binomial split, interchanging \(p\) and \(1-p\) leaves the
+power sum unchanged. The proof exploits this symmetry twice. We
+first collect equal powers of the two parameters in a polynomial
+identity. The remaining terms can be paired through a recurrence
+that bounds the derivative even at \(p=1/2\).
 
-\section*{Scope of the formal verification}
-The Lean supplement checks the two-input extremizers and gives an alternative
-proof for count vectors above order one. At finite orders, \textit{Direct.\allowbreak renyiStrict} gives a strict improvement for every heterogeneous tuple.
-Theorem~\ref{finite} also selects one law for all tuples with the same expected
-counts. This stronger quantifier is not part of that Lean statement. At infinity,
-\textit{Direct.\allowbreak roundedMaximum} proves Theorem~\ref{rounding}, including its
-equality criterion. The declarations \textit{Direct.\allowbreak allMaximizers},
-\textit{Direct.\allowbreak globalFormula}, \textit{Direct.\allowbreak balancedBest} and
-\textit{Direct.\allowbreak uniqueDenominator} address the optimizer structure in
-Theorem~\ref{mode} using balanced integer vectors. The formal proof uses
-contractions of arrays in place of the polynomial theorems cited in
-Section~\ref{reduction}.
+\begin{proof}[Proof of Lemma~\ref{lem:bin}]
+Put \(t=1-p\). Write \(Q(p)=\sum_k\binom hk^3p^{3k}t^{3(h-k)}\).
+For every \(x\) we have
+\[
+ \sum_{k=0}^h\binom hk^3 x^k
+  =\sum_{j=0}^{\lfloor h/2\rfloor}c_j\,x^j(1+x)^{h-2j},
+ \qquad
+ c_j=\frac{(h+j)!}{(h-2j)!(j!)^3}.
+\]
+To check coefficients, divide the coefficient of \(x^k\) on the right by
+\(\binom hk\). This gives the sum
+\[
+ \sum_j\binom{k}{j}\binom{h-k}{j}\binom{h+j}{j}.
+\]
+Expanding \(\binom{h+j}{j}=\sum_l\binom hl\binom jl\) and summing over \(j\)
+first gives \(\sum_l\binom hl\binom kl\binom{h-l}{h-k-l}\) by Vandermonde's
+identity. This equals
+\(\binom hk\sum_l\binom kl\binom{h-k}{l}=\binom hk^2\), as required.
+
+Let \(A=1-3r=p^3+t^3\) and \(x=r^3/A^2\). The identity gives
+\[
+ Q(p)=A^h\sum_j c_j x^j .
+\]
+Let \(J\) have probabilities proportional to \(c_j x^j\).
+For \(r>0\), differentiation gives
+\[
+ \frac{d}{dr}\ln Q(p)
+  =-\frac{3h}{A}+
+       \left(\frac3r+\frac6A\right)\E J.
+\]
+It suffices to prove \(\E J<h r/(1-r)\).
+The adjacent coefficient identity for \(c_j\) gives exactly
+\[
+ \E J^3=x\,\E\bigl[(h-2J)(h-2J-1)(h+J+1)\bigr].
+\]
+For \(0\le J\le h/2\), the product inside the expectation is at most
+\((h-2J)^2(h+J)\). Their difference in this order is \((h-2J)(3J+1)\).
+It is strictly positive at \(J=0\), which has positive probability.
+Expanding the upper product therefore gives
+\[
+ (1-4x)\E J^3 < x(h^3-3h^2\E J).
+\]
+Since \(0<x\le1/4\), Jensen's inequality gives
+\[
+ (1-4x)v^3+3xv-x<0,\qquad v=\frac{\E J}{h}.
+\]
+The left side increases strictly for \(v\ge0\). Its zero is \(r/(1-r)\),
+as follows by using
+\(1-3v+4v^3=(1-2v)^2(1+v)\) at that value. This proves the derivative
+assertion, including the endpoint \(r=1/4\), where the cubic coefficient
+vanishes. Continuity gives the comparison at \(r=0\).
+\end{proof}
+
+\clearpage
+\resetappendix
+\section{A discontinuous transition for four draws on five symbols}\label{sec:cross}
+The family in Corollary~\ref{nonglobal} begins with \(h=4,n=5\).
+Here the peak probability is \(24/625\) under uniform sampling and
+\(1/27\) under the common law \((2,1,1,1,1)/6\). Theorem~\ref{mode}
+selects the latter law up to permutation. We first compute how the
+optimizer approaches this limit. We then ask how uniformity is lost
+as the order increases from three.
+
+\subsection{The approach to the limiting law}
+
+\begin{corollary}\label{cor:four}
+For four draws on five symbols, each maximizing law at sufficiently large
+finite order is a permutation of
+\[
+ \left(p_\alpha,\frac{1-p_\alpha}{4},\frac{1-p_\alpha}{4},
+                 \frac{1-p_\alpha}{4},\frac{1-p_\alpha}{4}\right),\qquad
+ p_\alpha=\frac13-\frac{2\ln 3}{9\alpha}+O(\alpha^{-2}).
+\]
+
+\end{corollary}
+
+\begin{proof}
+For \((h,n)=(4,5)\), the minimizing integer vector at infinity is
+\(\ell=(2,1,1,1,1)\), with \(s=6\). The group of permutations of the four
+light symbols fixes \(y_*\). Among the modes obtained by decrementing two
+coordinates, six have heavy count \(2\) and four have heavy count \(1\).
+Writing \(d=y_{*,1}-y_{*,2}\), the ratio of their total weights in that order
+is \((6/4)e^d\). For the expected heavy count to be \(4/3\), this ratio
+must be \(1/2\), so \(d=-\ln 3\). The derivative of the heavy
+probability in this log-odds direction is \((1/3)(2/3)\), which gives the
+expansion.
+
+\end{proof}
+
+\subsection{The transition and the proof strategy}
+The change is discontinuous. A second optimum appears a positive
+distance from uniformity while uniformity is still a strict local
+maximum. The number of optimizers at the tie requires global control
+of the remaining laws.
+For \(n=5\), let \(C_z=4!/\prod_i z_i!\) and put
+\begin{gather*}
+ u=(1/5,\ldots,1/5),\qquad r=(1384,779,779,779,779)/4500,\\
+ a_-=13.62064664,\qquad a_+=13.62064665,\qquad \sigma=101/100 .
+\end{gather*}
+
+\begin{theorem}\label{thm:crossing}
+Let \(a_c=\inf\{a>3:\ u\text{ fails to maximize the entropy at order }a\}\).
+Put \(N=1079138806225652590418439004118\). Then
+\begin{equation}\label{eq:bracket}
+ a_-<\frac{N}{2^{96}}<a_c<\frac{N+1}{2^{96}}<a_+.
+\end{equation}
+The uniform tuple remains a strict local maximizer for all finite \(a>1\). For \(3\le a<a_c\) the unique optimal tuple
+uses \(u\). At \(a_c\) the optimal tuples use either \(u\) or any of the
+five permutations of the same common law
+\((t_c,1,1,1,1)/(t_c+4)\). For \(a_c<a\le a_+\), only the five
+permutations of the biased law at that order maximize entropy. At every
+\(a>a_+\) uniformity is suboptimal.
+
+Define \(E_j(a)=\sum_{z\in T:z_1=j} C_z^a\). The pair \((a_c,t_c)\)
+is the unique solution of
+\begin{align*}
+ \frac{\sum_{j=0}^4 E_j(a)t^{aj}}{(t+4)^{4a}}
+   &=\frac{\sum_{j=0}^4E_j(a)}{5^{4a}},\\
+ \frac{\sum_{j=0}^4 jE_j(a)t^{aj}}{\sum_{j=0}^4E_j(a)t^{aj}}
+   &=\frac{4t}{t+4}
+\end{align*}
+for \(a\in[a_-,a_+]\) and
+\(t\in[(1384/779)/\sigma,\sigma(1384/779)]\).
+\end{theorem}
+
+\noindent
+The critical order is approximately \(13.620646648612645640749969763\).
+The count observation has 70 possible values. The argument below reduces
+the global search to two strictly convex regions before using a rational
+test law to certify~\eqref{eq:bracket}. We treat the lower range by
+averaging. Beyond \(a_+\) the proof excludes uniformity. Whether the
+biased orbit continues to the regime of Theorem~\ref{thm:high} without
+another change of optimizer remains open.
+
+\subsection{Local optimality at every finite order above one}
+Under the uniform law the possible masses in increasing order are
+\(1,4,6,12,24\), divided by \(625\), with multiplicities
+\(5,20,10,30,5\). Let \(\nu_\alpha(z)\) be proportional to
+\(M_u(z)^\alpha\), and let \(L_\alpha=\E_{\nu_\alpha}\|Z-4u\|^2/4\),
+the coefficient in the local criterion of Theorem~\ref{local}.
+The condition \(\alpha L_\alpha>4/5\) is equivalent to \(F(\alpha)>0\),
+where
+\[
+ F(a)=a-4+(21a-24)2^{-a}+(12a-8)4^{-a}
+                   +(34a-16)6^{-a}+(16a-4)24^{-a}.
+\]
+Here the five types of counts, according to the nonzero parts, are
+\((4)\), \((3,1)\), \((2,2)\), \((2,1,1)\), and \((1,1,1,1)\).
+Their squared distances from
+\(4u\) are \(64/5,34/5,24/5,14/5,4/5\), respectively.
+
+We check the strict inequality throughout \(a>1\). On \(1\le a\le8/7\)
+the derivative of \((21a-24)2^{-a}\) is at least \(21/4\), and the
+derivative of \((12a-8)4^{-a}\) is positive since \(\ln4<2\).
+Using \(\ln6<2\) and \(\ln24<4\), the derivatives of the last two
+summands are bounded below by \(-82/42\) and \(-288/168\),
+respectively. Hence \(F'>0\) there and \(F(1)=0\).
+A function \((ca-d)b^{-a}\), with \(c>0,b>1\), has its minimum on
+any compact interval at one of the endpoints because the sign of its
+derivative is the sign of a decreasing affine function of \(a\).
+On \([8/7,3/2]\) the terms with bases \(4,6\) exceed \(1,2\)
+respectively by their endpoint bounds. All other exponential terms
+are nonnegative, and \(a-4\ge-20/7\).
+On \([3/2,2]\) the term with base \(2\) exceeds \(5/2\), and
+\(a-4\ge-5/2\). On \([2,4]\) that term exceeds \(2\), and
+\(a-4\ge-2\). For \(a\ge4\), all summands are nonnegative
+and some are positive. This proves the local assertion.
+
+The jump itself already follows without interval computations.
+Theorem~\ref{thm:uniform} gives \(a_c>3\), and
+\((2,1,1,1,1)/6\) beats \(u\) at infinity since \(48/6^4<24/5^4\).
+Thus \(a_c\) is finite. By continuity \(u\) is optimal at \(a_c\).
+The strict quadratic bound in the proof of Theorem~\ref{local}
+persists jointly in the order and the inputs near \((a_c,u)\).
+Hence nonuniform optimizers at losing orders tending to \(a_c\)
+stay outside a fixed ball about \(u\). Compactness gives a nonuniform
+optimizer at \(a_c\). Its five cyclic shifts are distinct because every
+nonidentity shift generates the cyclic group of prime order five.
+Thus at least six tuples coexist. Locating the jump and excluding
+additional optimizers require the finer estimates below.
+
+\subsection{Uniformity on the lower interval}\label{sec:lower}
+\begin{proposition}\label{prop:lower}
+For four independent draws on any finite alphabet, the unique maximizing
+tuple is uniform for every \(3\le\alpha\le285/64\).
+\end{proposition}
+
+For \(0\le x\le1\), put \(p=(1+\sqrt{x})/2\), and define
+\[
+ C_k(x)=\sum_{j=0}^k \left(\binom{k}{j}p^j(1-p)^{k-j}\right)^\alpha,
+ \qquad d_k(x)=C_k'(x).
+\]
+Both functions depend on the fixed order \(\alpha\). At \(x=0\) the
+derivative is interpreted by continuity. We use the following estimates.
+
+\begin{lemma}\label{lem:derivs}
+For \(3\le\alpha\le285/64\) and \(0\le x\le1\),
+\[
+ d_1(x)\ge\frac{7}{10},\qquad
+ (3/2)^\alpha d_2(x)>-\frac{69}{200},\qquad
+ d_3(x)>\frac{6}{125},\qquad d_4(x)>\frac1{1000}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(s=\sqrt{x}>0\), convexity of the derivative of
+\(y\mapsto(1+y)^{\alpha-1}\) gives
+\[
+ \frac{(1+s)^{\alpha-1}-(1-s)^{\alpha-1}}{2s}\ge\alpha-1.
+\]
+Consequently
+\(d_1\ge\alpha(\alpha-1)2^{-\alpha}\). The logarithm of the latter
+quantity is concave in \(\alpha\), so its minimum occurs at an endpoint.
+The endpoint bounds are checked in~\texttt{verify\_lower.py}.
+
+For \(d_2\), the endpoint masses contribute
+\(\alpha4^{-\alpha}((1+s)^{2\alpha-1}-(1-s)^{2\alpha-1})/s\).
+The central mass contributes \(-\alpha 2^{-\alpha}(1-x)^{\alpha-1}\).
+The same convexity argument gives
+\[
+   (3/2)^\alpha d_2 \ge -\alpha(3/8)^\alpha(2^\alpha-4\alpha+2).
+\]
+Directed interval arithmetic bounds the expression on the right strictly
+above \(-69/200\) using 19 subintervals of the order range.
+
+For the remaining two derivatives let \(s=\sqrt{x}\) and
+\(w=\atanh(s)\). For \(0<s<1\), differentiation of
+\[
+ C_k(x)=2^{-k\alpha}(1-s^2)^{k\alpha/2}
+       \sum_{j=0}^k\binom{k}{j}^{\alpha}e^{(2j-k)\alpha w}
+\]
+gives
+\[
+ d_k(x)=\frac{\alpha(1-s^2)^{k\alpha/2-1}}{2^{k\alpha+1}}
+ \left[
+  2\sum_{j>k/2}\binom{k}{j}^{\alpha}
+  \left(b_j\frac{\sinh(b_j\alpha w)}{s}-k\cosh(b_j\alpha w)\right)-I_k
+ \right],
+\]
+where \(b_j=2j-k\) and \(I_k=k\binom{k}{k/2}^\alpha\) for even \(k\), zero
+otherwise. On the part \(0\le s\le3/4\), the certificate pairs the terms as above.
+It bounds \(\sinh(b_j\alpha\atanh(s))/s\) from below using its
+monotonicity in \(\alpha,s\) and its value \(b_j\alpha\) at zero.
+This monotonicity follows from the power series of \(\sinh\) and
+\(\atanh\) with nonnegative coefficients. The \(\cosh\) term is bounded
+from above at the other corner of the rectangle. For \(3/4\le s\le1\)
+the certificate differentiates the original sum in \(s\) and divides by
+\(2s\). Those expressions extend continuously at \(s=1\), as each
+nonconstant power of \(1-s\) has exponent at least \(\alpha\) before
+differentiation.
+
+The certificate subdivides the \((\alpha,s)\) rectangles at dyadic
+midpoints. The lower endpoints of the interval evaluations exceed the
+stated bounds on 9,902 rectangles for \(d_3\) and 3,648 rectangles for
+\(d_4\). Arithmetic rounds outward using Python's \texttt{decimal}
+module. For \(\ln\) and \(\exp\), the adjacent representable numbers on
+either side of the correctly rounded result give the two endpoints of
+an enclosure~\cite{decimal}. Running \texttt{verify\_lower.py} replays
+all checks using only the Python standard library.
+\end{proof}
+
+Take any pair of symbols having total probability \(t>0\) and write their
+probabilities as \(tp,t(1-p)\). For probabilities \(q_i\) outside the
+pair put \(y_i=(q_i/t)^\alpha\), \(S=\sum_i y_i\), and
+\[
+ F_k(y)=\sum_{\sum z_i=k}\binom{k}{(z_i)_i}^{\alpha}\prod_i y_i^{z_i}.
+\]
+By conditioning on the counts outside the pair,
+\[
+ t^{-4\alpha}\frac{d}{dx}\cQ_\alpha(q)
+   =d_4+4^\alpha S d_3+6^\alpha F_2 d_2+4^\alpha F_3 d_1.
+\]
+The term for no draws in the pair is constant.
+
+\begin{lemma}\label{lem:poly}
+For nonnegative \(y\) and \(3\le\alpha\le285/64\),
+\[
+             S F_3(y)\ge \frac9{10} F_2(y)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(c=9/10\). Group the monomials of \(SF_3-cF_2^2\) by their
+exponent patterns. The coefficient for pattern \((4)\) is \(1-c\).
+For patterns \((3,1)\), \((2,2)\), \((2,1,1)\), and \((1,1,1,1)\)
+the coefficients are respectively
+\[
+\begin{split}
+ a&=1+3^\alpha-2c\,2^\alpha,\qquad
+ b=2\cdot 3^\alpha-c(2+4^\alpha),\\
+ d&=6^\alpha+2\cdot3^\alpha-c(2\cdot2^\alpha+2\cdot4^\alpha),\\
+ e&=4\cdot6^\alpha-6c\,4^\alpha .
+\end{split}
+\]
+For \(a,d,e\) the stated range gives nonnegative coefficients directly,
+using \((3/2)^\alpha\ge 27/8\). For each unordered pair, group the
+\((3,1)\) terms with the \((2,2)\) term and use
+\(y_i^3y_j+y_iy_j^3\ge2y_i^2y_j^2\). The grouped coefficient is at least
+\(2a+b\). It is nonnegative since
+\[
+ 2a+b\ge 2^\alpha\bigl[4(3/2)^\alpha-c(4+2^\alpha)\bigr].
+\]
+The expression in brackets has its minimum at an endpoint of the order
+range: its derivative can change sign only from positive to negative.
+The endpoint values are strictly positive by the accompanying interval
+certificate.
+\end{proof}
+
+For \(S>0\), Lemmas~\ref{lem:derivs} and~\ref{lem:poly} give
+\[
+ t^{-4\alpha}\frac{d}{dx}\cQ_\alpha(q)
+  \ge d_4+4^\alpha\left[
+      \frac{63}{100}\frac{F_2^2}{S}
+      -\frac{69}{200}F_2+\frac{6}{125}S
+    \right]>0.
+\]
+The quadratic in \(F_2/S\) is positive because
+\(4(63/100)(6/125)>(69/200)^2\). If \(S=0\), the derivative is \(d_4>0\).
+Thus averaging any unequal pair strictly decreases the power sum.
+Every minimizer must use the uniform common law. The common-law
+reduction gives uniqueness for the original independent inputs.
+
+\subsection{Two regions of strict convexity}
+From now on \(n=5\). All log-coordinate derivatives and all logarithms
+in the certificates use base \(e\).
+For a positive law \(b\), define
+\[
+ K(b)=\left\{q:\
+             \max_i(q_i/b_i)\le\sigma\min_i(q_i/b_i)\right\}.
+\]
+This is a convex region in the probability simplex, with all its
+coordinates positive. In the centered log coordinates
+\(q=\softmax(\theta)\), \(\sum_i\theta_i=0\), the region is convex
+because it is defined by bounds on coordinate differences.
+
+Let \(\nu_{a,q}(z)\) be proportional to \(M_q(z)^a\). If \(q\in K(b)\)
+then \(\nu_{a,q}(z)\ge\sigma^{-4a}\nu_{a,b}(z)\). This follows by
+bounding the factor \(\prod_i(q_i/b_i)^{az_i}\) between the fourth
+powers of the minimum and maximum ratios raised to \(a\).
+Taking the infimum over constants \(d\) of the expected square
+\((z\cdot v-d)^2\) gives
+\(\Cov_{\nu_{a,q}}Z\succeq \sigma^{-4a}\Cov_{\nu_{a,b}}Z\).
+The gradient and Hessian in the log coordinates are
+\[
+ \nabla\ln \cQ_a=a(\E_{\nu_{a,q}}Z-4q),\qquad
+ \nabla^2\ln \cQ_a=a^2\Cov_{\nu_{a,q}}Z
+                    -4a(\operatorname{diag}(q)-qq^\top).
+\]
+The last covariance factor is at most \(\max_i q_i\) times the identity,
+and \(\max_i q_i\le\sigma\max_i b_i\) for \(q\in K(b)\).
+
+When \(b=u\), the covariance on the zero-sum subspace is \(L_a I\),
+where enumeration of the five count types gives
+\[
+ L_a=\frac{1+21\,2^{-a}+12\,4^{-a}+34\,6^{-a}+16\,24^{-a}}
+             {5(1+6\,2^{-a}+2\,4^{-a}+4\,6^{-a}+24^{-a})}.
+\]
+The verifier checks \(a L_a>(4/5)\sigma^{4a+1}\) throughout
+\([4.45,a_+]\) by directed intervals on five subintervals.
+It follows that \(u\) is the unique minimum within \(K(u)\).
+
+For \(b=r\), permutation symmetry of the four light symbols gives two
+covariance eigenvalues on the zero-sum subspace. They are
+\(\frac54\operatorname{Var}_{\nu_{a,r}}(Z_1)\) in the heavy direction
+and \(\frac12\E_{\nu_{a,r}}(Z_2-Z_3)^2\) on the three-dimensional
+subspace supported on the light coordinates and of sum zero.
+Throughout \([a_-,a_+]\) the verifier uses these formulas to bound
+the Hessian of \(\ln \cQ_a\) below by \(I\) throughout \(K(r)\).
+It also bounds the gradient norm at \(\theta_r\) by \(10^{-4}\).
+Indeed if \(d=\E_{\nu_{a,r}}Z_1-4r_1\), the gradient norm is
+\(a\sqrt{5/4}|d|\). The log-coordinate ball of radius \(1/250\) about
+\(\theta_r\) lies inside \(K(r)\) since \(e^{2/250}<\sigma\).
+On its boundary, the Hessian lower bound gives an increase from the
+center of at least
+\(\tfrac12(1/250)^2-10^{-4}/250>0\).
+Thus a local minimum lies inside the ball. Strict convexity throughout
+\(K(r)\) makes it the unique minimum there. Denote it by \(q_a\).
+The same Hessian lower bound and the gradient bound at the center give
+\[
+             \|\theta_{q_a}-\theta_r\|<10^{-4}.
+\]
+Symmetry forces all four light probabilities of \(q_a\) to be equal.
+
+\subsection{Global exclusion certificate}
+
+Set \(m=24/625\), the uniform peak probability. Then
+\[
+ U(a)=\frac{\cQ_a(u)}{5m^a}
+     =1+6\,2^{-a}+2\,4^{-a}+4\,6^{-a}+24^{-a}.
+\]
+First exclude laws with a coordinate at most \(1/32\). Counts using
+only the other four symbols have total probability at least
+\((31/32)^4\). Their conditional count law is that of four draws
+on four symbols, whose smallest possible peak is \(2/27\) by
+Theorem~\ref{mode}. Consequently
+\[
+ \cQ_a(q)\ \ge\ m^a R^a,\qquad
+ R=\frac{(31/32)^4(2/27)}m .
+\]
+The rational inequalities \(R>1\) and \(R^4>5U(4)\), combined with
+the decrease of \(U\), give \(\cQ_a(q)>\cQ_a(u)\) for every \(a\ge4\)
+in this case.
+
+By symmetry order the remaining probabilities from largest to smallest.
+The feasible set is the simplex with five vertices, indexed by
+\(k=1,\ldots,5\). Vertex \(k\) has probability \(1/32+27/(32k)\)
+at its first \(k\) positions and \(1/32\) at the others.
+To see the simplex representation, subtract \(1/32\) from each
+coordinate and divide by \(27/32\). For a sorted law \(v\),
+the weights \(k(v_k-v_{k+1})\), with \(v_6=0\), express \(v\)
+as a convex combination of the first-\(k\) uniform laws.
+
+The certificate bisects the product of this simplex and the order
+interval. A simplex split replaces either endpoint of one edge by the
+edge midpoint, yielding two children that cover the parent simplex.
+An order split cuts an interval at its midpoint. On a terminal cell,
+either its vertices are in one of the allowed neighborhoods, or a
+weighted arithmetic--geometric mean bound proves \(\cQ_a(q)>\cQ_a(u)\)
+throughout the cell. Specifically, for nonnegative integers \(w_z\)
+of positive sum \(W\), let \(\pi_z=w_z/W\) and
+\(H_e(\pi)=-\sum_{\pi_z>0}\pi_z\ln\pi_z\). The bound is
+\begin{equation}\label{eq:dualbound}
+ \ln\frac{\cQ_a(q)}{\cQ_a(u)}
+ \ \ge\ H_e(\pi)+a\sum_z\pi_z\ln\frac{M_q(z)}m-\ln(5U(a)).
+\end{equation}
+For a fixed order the right side is concave in \(q\), since
+all coefficients on \(\ln q_i\) are nonnegative. For fixed \(q\) it
+is concave in \(a\) since \(\ln(5U(a))\) is a log-sum-exp.
+It suffices to check~\eqref{eq:dualbound} at each simplex vertex and interval endpoint.
+The verifier proposes the integer weights by floating-point evaluation
+at the center. The acceptance check uses directed interval arithmetic,
+so its conclusion holds for any choice of witness weights yielding
+the certified bounds. The subdivision geometry is exact rational.
+For logarithms and exponentials the verifier uses adjacent representable
+numbers around the correctly rounded \texttt{Decimal} outputs~\cite{decimal}.
+
+The tree for \([4.45,a_-]\) has 76,319 nodes, with 36,112 weighted
+leaves and 2,048 leaves in \(K(u)\). It gives uniform uniqueness on this
+interval. The tree for \([a_-,a_+]\) has 2,509 nodes, with 1,228 weighted
+leaves, four leaves in \(K(u)\), and 23 leaves in \(K(r)\).
+It proves that in the ordered simplex all minimizing laws in that
+window lie in \(K(u)\cup K(r)\). The local bounds and all terminal
+inequalities are checked by \texttt{verify\_global.py} with only
+the Python standard library.
+
+\subsection{Uniqueness of the crossing}
+
+At the left endpoint \(a_-\), uniform uniqueness was certified globally.
+At the right endpoint \(a_+\), the verifier shows \(\cQ_{a_+}(r)<\cQ_{a_+}(u)\),
+and hence \(\cQ_{a_+}(q_{a_+})<\cQ_{a_+}(u)\). The minimum value on the fixed compact
+set \(K(r)\) depends continuously on \(a\).
+
+For every branch minimizer \(q_a\) in the window, every count mass
+divided by \(m\) is at most \(e^{8/10000}\max_z(M_r(z)/m)<0.998\).
+Indeed the log-coordinate distance bound gives coordinate ratios
+\(q_{a,i}/r_i\le e^{2/10000}\). For any fixed \(p\) satisfying the
+same peak bound, set \(B_p(a)=\cQ_a(p)/(5m^a)\).
+Then \(B_p'/B_p<-0.002\) and
+\[
+ -U'/U\ \le\ -U'\ <\ 6/2^{13}+28/4^{13}\ <\ 0.001
+ \qquad(a\ge13).
+\]
+It follows that \(B_p/U\) decreases strictly there. For two orders
+in the window, apply this comparison to a branch optimizer at the
+smaller order and then minimize at the larger order.
+Thus \(\cQ_a(q_a)/\cQ_a(u)\) decreases strictly on the window.
+There is exactly one crossing with value \(1\).
+
+Proposition~\ref{prop:lower} gives uniform uniqueness on \([3,285/64]\), and
+this interval overlaps the certified interval starting at \(4.45\).
+Above \(a_+\), the fixed witness \(r\) continues to beat uniformity
+by the same derivative comparison. Finally, for
+\(q=(t,1,1,1,1)/(t+4)\), equality of power sums and stationarity in the
+heavy direction give the two equations in Theorem~\ref{thm:crossing}.
+For this shape, symmetry already gives stationarity in the light
+directions. The specified range of \(t\) is precisely the restriction
+from \(K(r)\) on this one-parameter family. A strictly convex
+log-coordinate objective has at most one stationary point there at
+each order, so the unique crossing is the unique solution
+of the system in the stated region.
+
+\subsection{From a rational competitor to the global bracket}
+Write \(A=N/2^{96}\), \(B=(N+1)/2^{96}\), and set
+\[
+ X=1776637226159714414,\qquad Y=10^{18},\qquad
+ v=\frac{(X,Y,Y,Y,Y)}{X+4Y}.
+\]
+In particular \(v\in K(r)\), as one checks by comparing \(X/Y\)
+with \(1384/779\). For any \(p\) define
+\[
+ S_a(p)=\sum_{z\in T}\left(\frac{M_p(z)}m\right)^a,\qquad
+ J_a(p)=\sum_{z\in T}z_1\left(\frac{M_p(z)}m\right)^a .
+\]
+The integer computations in \texttt{check\_bracket.py} give
+\begin{align}
+ \frac{S_A(v)-S_A(u)}{S_A(v)}&>10^{-31},
+ & S_B(v)&<S_B(u),\label{eq:signs}\\
+ 10^{-19}<\frac{J_a(v)}{S_a(v)}-4v_1&<2\cdot10^{-19} & &(A\le a\le B).
+ \label{eq:moment}
+\end{align}
+For clarity, each rational base \(b\) raised to \(k/2^{96}\) is
+enclosed as follows. Let \(b_j\) be digit \(j\) of the binary expansion
+of the integer \(k\), starting with the least significant digit. Set
+\(w_0=1\) and \(w_{j+1}=\sqrt{w_j b^{b_j}}\) for \(0\le j<100\).
+Then \(w_{100}^{16}=b^{k/2^{96}}\) since \(k<2^{100}\).
+With scale \(L=10^{50}\), an integer endpoint \(c\) representing \(c/L\)
+is updated to \(\lfloor\sqrt{cL b^{b_j}}\rfloor\) on the lower side
+and to this integer plus one on the upper side, using the respective
+old endpoints. Integer square roots after flooring the radicand
+give exactly these floors. Raising to power 16 and summing with
+nonnegative weights preserves both bounds. The implementation obtains
+the masses by grouping all \(5^4\) ordered draws.
+Every normalized mass for \(v\) is at most \(499/500\), by direct
+integer comparison. Thus both \(J_a(v)\) and \(S_a(v)\) decrease.
+To check~\eqref{eq:moment} on the whole interval it suffices to use
+\(J_B(v)/S_A(v)\) below and \(J_A(v)/S_B(v)\) above.
+
+The right inequality in~\eqref{eq:signs} supplies a competitor at \(B\).
+The left inequality alone compares just two laws. To control all of
+\(K(r)\), write \(f(\theta)=\ln \cQ_A(\softmax(\theta))\). Since
+\(-\ln x\ge1-x\), we have
+\[
+ f(\theta_v)-f(\theta_u)>10^{-31},\qquad
+ \|\nabla f(\theta_v)\|^2
+ =\frac54 A^2\left(\frac{J_A(v)}{S_A(v)}-4v_1\right)^2<10^{-35}
+\]
+by~\eqref{eq:moment} and \(A<14\). This gradient bound also holds
+with any \(a\in[A,B]\) in place of \(A\), since \(B<14\).
+The Hessian lower bound on the entire convex log-coordinate region gives
+\[
+ f(\theta)\ \ge\ f(\theta_v)+
+ \nabla f(\theta_v)\cdot(\theta-\theta_v)
+ +\tfrac12\|\theta-\theta_v\|^2
+ \ \ge\ f(\theta_v)-\tfrac12\|\nabla f(\theta_v)\|^2
+ > f(\theta_u).
+\]
+Thus the best biased law in the window still loses at \(A\).
+Global exclusion and the unique crossing now prove~\eqref{eq:bracket},
+completing the proof of Theorem~\ref{thm:crossing}.
+
+\begin{corollary}\label{cor:separation}
+Let \(p_c=t_c/(t_c+4)\). For the fixed rational law \(v\) above,
+let \(a_v\) be the order in \([A,B]\) where it ties with uniformity.
+Then \(a_v\) is unique and
+\[
+ 0<v_1-p_c<10^{-18},\qquad 0<a_v-a_c<10^{-32}.
+\]
+In particular, the rational competitor and the actual optimizer give
+strictly different crossing orders.
+\end{corollary}
+\begin{proof}
+For \(a=a_c\), put \(f_c(\theta)=\ln\cQ_{a_c}(\softmax(\theta))\)
+and let \(\theta_c\) correspond to the biased minimizer with first
+symbol heavy. On the line of equal light coordinates, the derivative
+with respect to the heavy log odds \(\ln t\) at \(v\) is
+\(a_c(J_{a_c}(v)/S_{a_c}(v)-4v_1)>0\). Strict convexity puts
+\(\ln t_c\) strictly to its left. The Hessian lower bound and
+stationarity at \(\theta_c\) give
+\[
+ \|\theta_v-\theta_c\|\le\|\nabla f_c(\theta_v)\|<\sqrt{10^{-35}} .
+\]
+On this line the heavy log odds equal
+\(\theta_1-\frac14\sum_{i=2}^5\theta_i\), with gradient norm
+\(\sqrt{5/4}\). The heavy probability has derivative at most \(1/4\)
+with respect to these log odds. This proves the first bound.
+
+Put \(R(a)=\ln(\cQ_a(v)/\cQ_a(u))\). The signs in~\eqref{eq:signs}
+and the derivative comparison above give a unique zero \(a_v\)
+with \(R'(a)<-10^{-3}\) throughout \([A,B]\).
+At the true crossing \(f_c(\theta_c)=f_c(\theta_u)\).
+Strict convexity and the same quadratic estimate give
+\[
+ 0<R(a_c)=f_c(\theta_v)-f_c(\theta_c)
+ \le\tfrac12\|\nabla f_c(\theta_v)\|^2<\tfrac12\,10^{-35}.
+\]
+The mean value theorem gives the second bound.
+\end{proof}
+
+\section{Verification and reproducibility}\label{app:verification}
+
+\paragraph{Analytic and computer-assisted results.}
+The proofs in the main text and Appendix~\ref{app:two} require no
+numerical certificates. The interval calculations and integer tests
+in Appendix~\ref{sec:cross} are part of its proof. The accompanying
+programs record the subdivision and the rounding instructions needed
+to reproduce those calculations. The finite checks for
+Theorem~\ref{thm:growth} illustrate its rounding rule and play no
+role in its proof.
+
+\paragraph{What has been formalized.}
+The accompanying Lean files cover the two-input classification,
+the reduction to a common law above order one, the optimum at
+infinity, the interior bound and Theorems~\ref{thm:uniform}--\ref{thm:growth}.
+They also verify both loss statements in Corollary~\ref{cor:loss}.
+For the common-law comparison they use array contractions in
+place of the polynomial argument. The fixed-mean results through
+order one and binary majorization remain outside this coverage.
+
+For Theorem~\ref{thm:crossing}, the formal proofs establish
+discontinuous loss of uniformity with at least six optimizers.
+They also establish uniform uniqueness on \([3,4.45]\), strict
+supporting tangents in both neighborhoods and quadratic support on
+the biased axis. The sharp bracket, exact multiplicity and uniqueness
+of the contact in count coordinates still require a family of
+integer comparisons. The archived witnesses pass all of them
+in Python. Only a subset has been checked in the Lean kernel.
+The local assertion for every \(a>1\) and the translation to the
+grouped equations are also outside this formal verification.
 
 \section*{Acknowledgment}
 OpenAI Codex (GPT-6) was used extensively to develop and check mathematical
 arguments, search the literature, draft and revise the manuscript, prepare
-references, and write and run the numerical tests and Lean proofs. The
-verification does not cover the entire manuscript. In particular, the general
-fixed-mean estimates through order one, the local analysis, the transition
-asymptotics and the binary majorization argument lie outside its scope.
+references, and write and run the numerical tests, interval certificates
+and Lean proofs.
+
+\noindent Correspondence to
+\href{mailto:zhaohelin@starixs.com}{zhaohelin@starixs.com}.
 
 \begingroup\raggedright
 \begin{thebibliography}{99}
@@ -925,6 +2138,10 @@ Yu, Y., 2010. Relative log-concavity and a pair of triangle
 inequalities. \emph{Bernoulli} 16(2), 459--470.
 \href{https://doi.org/10.3150/09-BEJ216}{doi:10.3150/09-BEJ216}.
 
+\bibitem[Python Software Foundation(n.d.)]{decimal}
+Python Software Foundation. \emph{Decimal fixed-point and floating-point arithmetic}.
+Python Library Reference.
+\href{https://docs.python.org/3/library/decimal.html}{Operations and rounding rules}.
 \end{thebibliography}
 \endgroup
 

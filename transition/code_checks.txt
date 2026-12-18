@@ -1,0 +1,3 @@
+PASS lower, 76319 nodes, 36112 codes, 361120 comparisons, minimum floor of scaled gap 12351118
+PASS window, 2509 nodes, 1228 codes, 12280 comparisons, minimum floor of scaled gap 36814780516599
+All packed integer tests passed externally. Lean is not invoked by this script.

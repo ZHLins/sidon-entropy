@@ -1,0 +1,3 @@
+window PASS 1228 weighted leaves, 12280 vertex-endpoint comparisons, scaled log2 margin at least 36814780516599
+lower PASS 36112 weighted leaves, 361120 vertex-endpoint comparisons, scaled log2 margin at least 12351118
+PASS: integer acceptance for all 37,340 weighted leaves. Margin unit = 2^-64 bits.

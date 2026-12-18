@@ -1,0 +1,21 @@
+Checking verify_lower
+constants PASS 19 intervals
+3 PASS 9902 boxes
+4 PASS 3648 boxes
+Checking verify_global
+uniform Hessian PASS: 5 order intervals
+biased Hessian, interior minimizer and upper endpoint PASS
+window PASS: 2509 nodes; 1228 weighted leaves; 4 uniform leaves; 23 biased leaves
+lower PASS: 76319 nodes; 36112 weighted leaves; 2048 uniform leaves; 0 biased leaves
+Checking check_witness
+a = 13.62064664861264564074996976344633148673017
+  scaled power difference, approx. +7.337170848950E-31
+a = 13.62064664861264564074996976345895326121370
+  scaled power difference, approx. -1.159508728090E-30
+PASS: both signs verified by integer arithmetic on the 625 ordered words.
+Checking check_bracket
+PASS: left log gap > 10^-31 and squared gradient norm < 10^-35.
+PASS: 10^-19 < tilted heavy-count residual < 2*10^-19 throughout the dyadic bracket.
+PASS: right witness beats uniform; width = 2^-96.
+Combine with the Hessian and global exclusions in the paper.
+PASS: all four certificate computations completed.

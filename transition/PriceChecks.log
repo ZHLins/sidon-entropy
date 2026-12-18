@@ -1,0 +1,3 @@
+'PriceBounds.lower_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBounds.upper_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBounds.weightedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
